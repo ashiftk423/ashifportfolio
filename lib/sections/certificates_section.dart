@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:url_launcher/url_launcher.dart';
 import '../models/portfolio_models.dart';
 import '../services/firebase_service.dart';
 import '../widgets/custom_loader.dart';
 import '../widgets/maintenance_public_layer.dart';
+import '../widgets/portfolio_detail_dialog.dart';
 
 class CertificatesSection extends StatelessWidget {
   const CertificatesSection({super.key});
@@ -81,7 +81,8 @@ class CertificatesSection extends StatelessWidget {
                 physics: const NeverScrollableScrollPhysics(),
                 gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                   crossAxisCount: isDesktop ? 3 : (screenWidth > 600 ? 2 : 1),
-                  childAspectRatio: isDesktop ? 1.4 : 1.3,
+                  // Taller cards so landscape certificates fit with BoxFit.contain.
+                  childAspectRatio: isDesktop ? 0.82 : (screenWidth > 600 ? 0.78 : 0.72),
                   crossAxisSpacing: 24,
                   mainAxisSpacing: 24,
                 ),
@@ -110,12 +111,11 @@ class _CertificateCard extends StatefulWidget {
 class _CertificateCardState extends State<_CertificateCard> {
   bool _isHovered = false;
 
-  Future<void> _launchUrl() async {
-    if (widget.cert.link.isEmpty) return;
-    final uri = Uri.parse(widget.cert.link);
-    if (await canLaunchUrl(uri)) {
-      await launchUrl(uri, mode: LaunchMode.externalApplication);
-    }
+  void _openDetails() {
+    showPortfolioDetailDialog(
+      context,
+      PortfolioDetailSpec.fromCertificate(widget.cert),
+    );
   }
 
   @override
@@ -123,9 +123,9 @@ class _CertificateCardState extends State<_CertificateCard> {
     return MouseRegion(
       onEnter: (_) => setState(() => _isHovered = true),
       onExit: (_) => setState(() => _isHovered = false),
-      cursor: widget.cert.link.isNotEmpty ? SystemMouseCursors.click : SystemMouseCursors.basic,
+      cursor: SystemMouseCursors.click,
       child: GestureDetector(
-        onTap: _launchUrl,
+        onTap: _openDetails,
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 200),
           transform: Matrix4.identity()..scale(_isHovered ? 1.03 : 1.0),
@@ -143,13 +143,7 @@ class _CertificateCardState extends State<_CertificateCard> {
               Expanded(
                 child: ClipRRect(
                   borderRadius: const BorderRadius.vertical(top: Radius.circular(15)),
-                  child: widget.cert.imageUrl.isNotEmpty
-                      ? Image.network(
-                          widget.cert.imageUrl,
-                          fit: BoxFit.cover,
-                          errorBuilder: (_, __, ___) => const MenAtWorkCardPlaceholder(),
-                        )
-                      : const MenAtWorkCardPlaceholder(),
+                  child: CertificateThumbnail(imageUrl: widget.cert.imageUrl),
                 ),
               ),
               Container(
