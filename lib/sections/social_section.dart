@@ -5,6 +5,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../models/portfolio_models.dart';
 import '../services/firebase_service.dart';
 import '../widgets/maintenance_public_layer.dart';
+import '../widgets/portfolio_network_image.dart';
 
 class SocialSection extends StatelessWidget {
   const SocialSection({super.key});
@@ -125,12 +126,13 @@ class _SocialChipState extends State<_SocialChip> {
             mainAxisSize: MainAxisSize.min,
             children: [
               if (widget.link.logoUrl.isNotEmpty)
-                Image.network(
-                  widget.link.logoUrl, 
-                  width: 18, 
-                  height: 18, 
+                PortfolioNetworkImage(
+                  url: widget.link.logoUrl,
+                  width: 18,
+                  height: 18,
                   fit: BoxFit.contain,
-                  errorBuilder: (_,__,___) => Icon(_iconFor(widget.link.username), color: color, size: 18),
+                  placeholderSize: 14,
+                  error: Icon(_iconFor(widget.link.username), color: color, size: 18),
                 )
               else
                 Icon(_iconFor(widget.link.username), color: color, size: 18),

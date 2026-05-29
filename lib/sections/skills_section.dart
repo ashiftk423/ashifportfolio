@@ -5,6 +5,7 @@ import 'dart:math' as math;
 import '../models/portfolio_models.dart';
 import '../services/firebase_service.dart';
 import '../widgets/custom_loader.dart';
+import '../widgets/portfolio_network_image.dart';
 
 class SkillsSection extends StatelessWidget {
   const SkillsSection({super.key});
@@ -109,7 +110,7 @@ class SkillsSection extends StatelessWidget {
                 child: Padding(
                   padding: EdgeInsets.all(isMobile ? 14.0 : 22.0),
                   child: imageUrl.isNotEmpty
-                      ? Image.network(imageUrl, fit: BoxFit.contain)
+                      ? PortfolioNetworkImage(url: imageUrl, fit: BoxFit.contain, placeholderSize: 24)
                       : Icon(Icons.code, color: shadowColor, size: isMobile ? 30 : 40),
                 ),
               ),

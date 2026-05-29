@@ -6,6 +6,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../models/portfolio_models.dart';
 import '../services/firebase_service.dart';
 import '../widgets/custom_loader.dart';
+import '../widgets/portfolio_network_image.dart';
 
 class HeroSection extends StatelessWidget {
   const HeroSection({super.key});
@@ -266,19 +267,16 @@ class _HeroContentState extends State<_HeroContent> {
           padding: const EdgeInsets.all(4),
           child: ClipOval(
             child: widget.info.photoUrl.isNotEmpty
-                ? Image.network(
-                    widget.info.photoUrl,
+                ? PortfolioNetworkImage(
+                    url: widget.info.photoUrl,
                     key: ValueKey<String>(widget.info.photoUrl),
                     width: size,
                     height: size,
                     fit: BoxFit.cover,
-                    errorBuilder: (context, error, stackTrace) {
-                      debugPrint('Error loading hero image: $error');
-                      return Container(
-                        color: const Color(0xFF1E293B),
-                        child: Icon(Icons.broken_image, size: size * 0.3, color: Colors.white54),
-                      );
-                    },
+                    error: Container(
+                      color: const Color(0xFF1E293B),
+                      child: Icon(Icons.broken_image, size: size * 0.3, color: Colors.white54),
+                    ),
                   )
                 : Container(
                     color: const Color(0xFF1E293B),

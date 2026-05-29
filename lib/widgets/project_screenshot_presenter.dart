@@ -3,6 +3,8 @@ import 'dart:ui' show ImageFilter;
 
 import 'package:flutter/material.dart';
 
+import 'portfolio_network_image.dart';
+
 /// Rough device category from intrinsic image dimensions (no extra metadata).
 enum ScreenshotKind { mobile, tablet, desktop }
 
@@ -19,8 +21,11 @@ ScreenshotKind classifyScreenshotSize(double width, double height) {
 }
 
 Future<Size?> decodeNetworkImageSize(String url) {
+  final trimmed = url.trim();
+  if (trimmed.isEmpty) return Future.value(null);
+
   final completer = Completer<Size?>();
-  final provider = NetworkImage(url);
+  final provider = PortfolioImageCache.provider(trimmed);
   final stream = provider.resolve(const ImageConfiguration());
   late ImageStreamListener listener;
   listener = ImageStreamListener(
@@ -43,16 +48,14 @@ Future<Size?> decodeNetworkImageSize(String url) {
 }
 
 Future<List<ScreenshotKind>> loadKindsForUrls(List<String> urls) async {
-  final out = <ScreenshotKind>[];
-  for (final u in urls) {
-    final s = await decodeNetworkImageSize(u);
-    if (s == null) {
-      out.add(ScreenshotKind.tablet);
-    } else {
-      out.add(classifyScreenshotSize(s.width, s.height));
-    }
-  }
-  return out;
+  final sizes = await Future.wait(urls.map(decodeNetworkImageSize));
+  return [
+    for (final s in sizes)
+      if (s == null)
+        ScreenshotKind.tablet
+      else
+        classifyScreenshotSize(s.width, s.height),
+  ];
 }
 
 /// One carousel page: either a row of up to 3 phone frames, or a single framed shot.
@@ -153,28 +156,10 @@ class _NetworkImageContain extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Image.network(
-      url,
+    return PortfolioNetworkImage(
+      url: url,
       fit: BoxFit.contain,
-      gaplessPlayback: true,
-      loadingBuilder: (context, child, loadingProgress) {
-        if (loadingProgress == null) return child;
-        return const Center(
-          child: SizedBox(
-            width: 28,
-            height: 28,
-            child: CircularProgressIndicator(
-              strokeWidth: 2.8,
-              color: Color(0xFF38BDF8),
-            ),
-          ),
-        );
-      },
-      errorBuilder: (_, __, ___) => const Icon(
-        Icons.broken_image_outlined,
-        color: Colors.white38,
-        size: 40,
-      ),
+      placeholderSize: 28,
     );
   }
 }
@@ -187,6 +172,7 @@ class _BackdropImage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final image = PortfolioImageCache.provider(imageUrl);
     return ClipRRect(
       borderRadius: BorderRadius.circular(12),
       child: Stack(
@@ -196,9 +182,10 @@ class _BackdropImage extends StatelessWidget {
             imageFilter: ImageFilter.blur(sigmaX: 28, sigmaY: 28),
             child: Transform.scale(
               scale: 1.15,
-              child: Image.network(
-                imageUrl,
+              child: Image(
+                image: image,
                 fit: BoxFit.cover,
+                gaplessPlayback: true,
                 errorBuilder: (_, __, ___) => const ColoredBox(color: Color(0xFF0F172A)),
               ),
             ),

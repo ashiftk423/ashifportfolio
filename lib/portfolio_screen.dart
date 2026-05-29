@@ -13,6 +13,7 @@ import 'sections/certificates_section.dart';
 import 'services/firebase_service.dart';
 import 'widgets/maintenance_public_layer.dart';
 import 'widgets/keyboard_scroll_shortcuts.dart';
+import 'widgets/portfolio_image_warmup.dart';
 
 class PortfolioScreen extends StatefulWidget {
   const PortfolioScreen({super.key});
@@ -36,7 +37,8 @@ class _PortfolioScreenState extends State<PortfolioScreen> {
       stream: FirebaseService().getProfileInfo(),
       builder: (context, snap) {
         final maintenance = snap.data?.maintenanceMode ?? false;
-        return Scaffold(
+        return PortfolioImageWarmup(
+          child: Scaffold(
           backgroundColor: const Color(0xFF0F172A),
           body: Stack(
             children: [
@@ -150,6 +152,7 @@ class _PortfolioScreenState extends State<PortfolioScreen> {
               MaintenanceSpriteOverlay(enabled: maintenance),
             ],
           ),
+        ),
         );
       },
     );

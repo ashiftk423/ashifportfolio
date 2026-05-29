@@ -1,5 +1,3 @@
-import 'dart:ui' as ui;
-
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -7,6 +5,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../models/portfolio_models.dart';
 import 'keyboard_scroll_shortcuts.dart';
 import 'maintenance_public_layer.dart';
+import 'portfolio_network_image.dart';
 import 'project_screenshot_presenter.dart';
 
 enum PortfolioDetailImageMode {
@@ -315,21 +314,11 @@ class _CertificateDocumentViewer extends StatelessWidget {
           child: Center(
             child: Padding(
               padding: const EdgeInsets.all(16),
-              child: Image.network(
-                url,
+              child: PortfolioNetworkImage(
+                url: url,
                 fit: BoxFit.contain,
-                loadingBuilder: (context, child, progress) {
-                  if (progress == null) return child;
-                  return const SizedBox(
-                    width: 36,
-                    height: 36,
-                    child: CircularProgressIndicator(
-                      strokeWidth: 2.8,
-                      color: Color(0xFF38BDF8),
-                    ),
-                  );
-                },
-                errorBuilder: (_, __, ___) => const MenAtWorkCardPlaceholder(),
+                placeholderSize: 36,
+                error: const MenAtWorkCardPlaceholder(),
               ),
             ),
           ),
@@ -351,66 +340,10 @@ class CertificateThumbnail extends StatelessWidget {
       return const MenAtWorkCardPlaceholder();
     }
 
-    return Stack(
-      fit: StackFit.expand,
-      children: [
-        Positioned.fill(
-          child: Image.network(
-            imageUrl!,
-            fit: BoxFit.cover,
-            alignment: Alignment.center,
-            errorBuilder: (_, __, ___) => const ColoredBox(color: Color(0xFF0F172A)),
-          ),
-        ),
-        Positioned.fill(
-          child: ImageFiltered(
-            imageFilter: ui.ImageFilter.blur(sigmaX: 24, sigmaY: 24),
-            child: Image.network(
-              imageUrl!,
-              fit: BoxFit.cover,
-              alignment: Alignment.center,
-              errorBuilder: (_, __, ___) => const SizedBox.shrink(),
-            ),
-          ),
-        ),
-        Positioned.fill(
-          child: DecoratedBox(
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                colors: [
-                  const Color(0xFF0F172A).withValues(alpha: 0.25),
-                  const Color(0xFF0F172A).withValues(alpha: 0.55),
-                ],
-              ),
-            ),
-          ),
-        ),
-        Padding(
-          padding: const EdgeInsets.all(10),
-          child: Image.network(
-            imageUrl!,
-            fit: BoxFit.contain,
-            width: double.infinity,
-            height: double.infinity,
-            loadingBuilder: (context, child, progress) {
-              if (progress == null) return child;
-              return const Center(
-                child: SizedBox(
-                  width: 28,
-                  height: 28,
-                  child: CircularProgressIndicator(
-                    strokeWidth: 2.5,
-                    color: Color(0xFF38BDF8),
-                  ),
-                ),
-              );
-            },
-            errorBuilder: (_, __, ___) => const MenAtWorkCardPlaceholder(),
-          ),
-        ),
-      ],
+    return PortfolioImageStack(
+      url: imageUrl!,
+      foregroundFit: BoxFit.contain,
+      error: const MenAtWorkCardPlaceholder(),
     );
   }
 }

@@ -10,6 +10,7 @@ import '../widgets/project_screenshot_presenter.dart';
 import '../widgets/maintenance_public_layer.dart';
 import '../widgets/portfolio_detail_dialog.dart';
 import '../widgets/infinite_wheel_carousel.dart';
+import '../widgets/portfolio_network_image.dart';
 import '../models/portfolio_display_mode.dart';
 
 class WorksSection extends StatefulWidget {
@@ -145,12 +146,16 @@ class _WorkCardState extends State<WorkCard> {
   late final PageController _pageController;
   bool _isHovered = false;
   bool _isExpanded = false;
-  List<ScreenshotKind>? _imageKinds;
+  List<ScreenshotKind> _imageKinds = const [];
 
   @override
   void initState() {
     super.initState();
     _pageController = PageController();
+    if (widget.project.images.isNotEmpty) {
+      _imageKinds = List.filled(widget.project.images.length, ScreenshotKind.tablet);
+      PortfolioImageCache.warmUrls(widget.project.images);
+    }
     if (widget.project.images.length > 1) _startTimer();
     _loadImageKinds();
   }
@@ -269,24 +274,12 @@ class _WorkCardState extends State<WorkCard> {
                           });
                         },
                         itemBuilder: (context, index) {
-                          if (_imageKinds == null || index >= _imageKinds!.length) {
-                            return Container(
-                              color: const Color(0xFF0F172A),
-                              child: const Center(
-                                child: SizedBox(
-                                  width: 28,
-                                  height: 28,
-                                  child: CircularProgressIndicator(
-                                    strokeWidth: 2.8,
-                                    color: Color(0xFF38BDF8),
-                                  ),
-                                ),
-                              ),
-                            );
+                          if (widget.project.images.isEmpty || index >= _imageKinds.length) {
+                            return const MenAtWorkCardPlaceholder();
                           }
                           return ProjectScreenshotPresenter(
                             imageUrl: widget.project.images[index],
-                            kind: _imageKinds![index],
+                            kind: _imageKinds[index],
                           );
                         },
                       ),
