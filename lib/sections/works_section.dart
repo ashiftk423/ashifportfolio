@@ -305,13 +305,7 @@ class _WorkCardState extends State<WorkCard> {
                 ),
                 )
               else
-                Container(
-                  height: 220,
-                  color: const Color(0xFF0F172A),
-                  child: const Center(
-                    child: Icon(Icons.image_not_supported, color: Colors.white24, size: 60),
-                  ),
-                ),
+                MenAtWorkCardPlaceholder(height: isMobile ? 180 : 220),
 
               // Description
               Expanded(
@@ -528,7 +522,9 @@ class _ProjectDetailsDialogState extends State<_ProjectDetailsDialog> {
                     return _ProjectSlideCarousel(slides: slides);
                   },
                 ),
-              ),
+              )
+            else
+              const MenAtWorkCardPlaceholder(height: 220),
             Expanded(
               child: KeyboardScrollShortcuts(
                 controller: _scrollController,

@@ -20,7 +20,6 @@ class CertificatesSection extends StatelessWidget {
         }
         final certs = snap.data!;
         if (certs.isEmpty) {
-          if (!MaintenanceModeScope.of(context)) return const SizedBox.shrink();
           final screenWidth = MediaQuery.of(context).size.width;
           final isDesktop = screenWidth > 800;
           final isMobile = screenWidth < 600;
@@ -148,9 +147,9 @@ class _CertificateCardState extends State<_CertificateCard> {
                       ? Image.network(
                           widget.cert.imageUrl,
                           fit: BoxFit.cover,
-                          errorBuilder: (_, __, ___) => const Icon(Icons.card_membership, size: 60, color: Colors.white12),
+                          errorBuilder: (_, __, ___) => const MenAtWorkCardPlaceholder(),
                         )
-                      : const Icon(Icons.card_membership, size: 60, color: Colors.white12),
+                      : const MenAtWorkCardPlaceholder(),
                 ),
               ),
               Container(

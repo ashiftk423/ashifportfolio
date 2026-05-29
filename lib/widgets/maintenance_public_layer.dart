@@ -29,7 +29,7 @@ class MaintenanceModeScope extends InheritedWidget {
   }
 }
 
-Widget _menAtWorkAsset({
+Widget menAtWorkAsset({
   double? width,
   double? height,
   BoxFit fit = BoxFit.contain,
@@ -55,8 +55,27 @@ Widget _menAtWorkAsset({
   );
 }
 
-/// Art for empty sections when maintenance is on — responsive layout + framed illustration.
-/// No-op if maintenance is off.
+/// Compact placeholder for project / certificate cards when image URL is missing.
+class MenAtWorkCardPlaceholder extends StatelessWidget {
+  final double? height;
+
+  const MenAtWorkCardPlaceholder({super.key, this.height});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      height: height,
+      width: double.infinity,
+      color: const Color(0xFF0F172A),
+      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+      child: Center(
+        child: menAtWorkAsset(fit: BoxFit.contain),
+      ),
+    );
+  }
+}
+
+/// Art for empty sections — responsive layout + framed illustration.
 class MaintenanceEmptySectionFiller extends StatelessWidget {
   final String? caption;
   final double maxHeight;
@@ -106,7 +125,7 @@ class MaintenanceEmptySectionFiller extends StatelessWidget {
       child: SizedBox(
         height: boxHeight,
         width: double.infinity,
-        child: _menAtWorkAsset(fit: BoxFit.contain),
+        child: menAtWorkAsset(fit: BoxFit.contain),
       ),
     )
         .animate(onPlay: (c) => c.repeat(reverse: true))
@@ -151,8 +170,6 @@ class MaintenanceEmptySectionFiller extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (!MaintenanceModeScope.of(context)) return const SizedBox.shrink();
-
     final screenW = MediaQuery.sizeOf(context).width;
     final padH = screenW > 800 ? 0.0 : 8.0;
 
@@ -270,7 +287,7 @@ class MaintenanceIntroRibbon extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   Center(
-                    child: _menAtWorkAsset(height: 80)
+                    child: menAtWorkAsset(height: 80)
                         .animate(onPlay: (c) => c.repeat(reverse: true))
                         .scale(
                           begin: const Offset(1, 1),
@@ -306,7 +323,7 @@ class MaintenanceIntroRibbon extends StatelessWidget {
                 children: [
                   ClipRRect(
                     borderRadius: BorderRadius.circular(10),
-                    child: _menAtWorkAsset(width: 100, height: 84)
+                    child: menAtWorkAsset(width: 100, height: 84)
                         .animate(onPlay: (c) => c.repeat(reverse: true))
                         .scale(
                           begin: const Offset(1, 1),
@@ -403,7 +420,7 @@ class MaintenanceSectionAccent extends StatelessWidget {
         children: [
           Opacity(
             opacity: 0.55,
-            child: _menAtWorkAsset(height: 26),
+            child: menAtWorkAsset(height: 26),
           ),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 10),
