@@ -4,6 +4,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../models/portfolio_models.dart';
+import '../models/portfolio_display_mode.dart';
 import '../services/firebase_service.dart';
 import '../widgets/keyboard_scroll_shortcuts.dart';
 
@@ -107,6 +108,8 @@ class _InfoEditorState extends State<_InfoEditor> {
   bool _saving = false;
   bool _loaded = false;
   final _scrollController = ScrollController();
+  PortfolioDisplayMode _projectsDisplayMode = PortfolioDisplayMode.grid;
+  PortfolioDisplayMode _certificatesDisplayMode = PortfolioDisplayMode.grid;
 
   void _disposeCtrlList(List<TextEditingController> list) {
     for (final c in list) {
@@ -148,6 +151,8 @@ class _InfoEditorState extends State<_InfoEditor> {
     );
     _photoUrl = info.photoUrl;
     _cvUrl = info.cvUrl;
+    _projectsDisplayMode = info.projectsDisplayMode;
+    _certificatesDisplayMode = info.certificatesDisplayMode;
   }
 
   void _showSnack(String msg) {
@@ -227,6 +232,8 @@ class _InfoEditorState extends State<_InfoEditor> {
         photoUrl: _photoUrl,
         cvUrl: _cvUrl,
         maintenanceMode: maintenanceMode,
+        projectsDisplayMode: _projectsDisplayMode,
+        certificatesDisplayMode: _certificatesDisplayMode,
       ));
       setState(() => _saving = false);
       _showSnack('Info saved!');
@@ -397,6 +404,25 @@ class _InfoEditorState extends State<_InfoEditor> {
               _field(_email, 'Email', Icons.email),
               _multiPhoneFields(),
               _multiWhatsappFields(),
+              const SizedBox(height: 28),
+              _sectionTitle('Default section views'),
+              const SizedBox(height: 8),
+              Text(
+                'Visitors can switch Grid / Wheel on the live site; this sets the default when they first load.',
+                style: GoogleFonts.poppins(color: Colors.white54, fontSize: 12),
+              ),
+              const SizedBox(height: 16),
+              _displayModePicker(
+                label: 'Projects (Masterpieces)',
+                value: _projectsDisplayMode,
+                onChanged: _saving ? null : (v) => setState(() => _projectsDisplayMode = v),
+              ),
+              const SizedBox(height: 12),
+              _displayModePicker(
+                label: 'Certificates',
+                value: _certificatesDisplayMode,
+                onChanged: _saving ? null : (v) => setState(() => _certificatesDisplayMode = v),
+              ),
               const SizedBox(height: 20),
               Container(
                 width: double.infinity,
@@ -457,6 +483,45 @@ class _InfoEditorState extends State<_InfoEditor> {
         ),
         );
       },
+    );
+  }
+
+  Widget _displayModePicker({
+    required String label,
+    required PortfolioDisplayMode value,
+    required ValueChanged<PortfolioDisplayMode>? onChanged,
+  }) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
+      decoration: BoxDecoration(
+        color: Colors.white.withValues(alpha: 0.05),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: Colors.white12),
+      ),
+      child: DropdownButtonFormField<PortfolioDisplayMode>(
+        value: value,
+        onChanged: onChanged == null ? null : (v) { if (v != null) onChanged(v); },
+        dropdownColor: const Color(0xFF1E293B),
+        decoration: InputDecoration(
+          labelText: label,
+          labelStyle: GoogleFonts.poppins(color: Colors.white54, fontSize: 13),
+          border: InputBorder.none,
+        ),
+        items: PortfolioDisplayMode.values
+            .map(
+              (m) => DropdownMenuItem(
+                value: m,
+                child: Row(
+                  children: [
+                    Icon(m.icon, size: 18, color: const Color(0xFF38BDF8)),
+                    const SizedBox(width: 10),
+                    Text(m.label, style: GoogleFonts.poppins(color: Colors.white)),
+                  ],
+                ),
+              ),
+            )
+            .toList(),
+      ),
     );
   }
 }

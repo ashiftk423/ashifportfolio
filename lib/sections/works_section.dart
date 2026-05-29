@@ -9,79 +9,114 @@ import '../widgets/custom_loader.dart';
 import '../widgets/project_screenshot_presenter.dart';
 import '../widgets/maintenance_public_layer.dart';
 import '../widgets/portfolio_detail_dialog.dart';
+import '../widgets/infinite_wheel_carousel.dart';
+import '../models/portfolio_display_mode.dart';
 
-class WorksSection extends StatelessWidget {
+class WorksSection extends StatefulWidget {
   const WorksSection({super.key});
 
   @override
+  State<WorksSection> createState() => _WorksSectionState();
+}
+
+class _WorksSectionState extends State<WorksSection> {
+  PortfolioDisplayMode? _layoutOverride;
+
+  @override
   Widget build(BuildContext context) {
-    return StreamBuilder<List<Project>>(
-      stream: FirebaseService().getProjects(),
-      builder: (context, snap) {
-        if (!snap.hasData) {
-          return const SizedBox(height: 300, child: CustomLoader(text: 'Loading projects...'));
-        }
-        final projects = snap.data!;
+    return StreamBuilder<ProfileInfo>(
+      stream: FirebaseService().getProfileInfo(),
+      builder: (context, profileSnap) {
+        final defaultLayout = profileSnap.data?.projectsDisplayMode ?? PortfolioDisplayMode.grid;
+        final layout = _layoutOverride ?? defaultLayout;
 
-        final screenWidth = MediaQuery.of(context).size.width;
-        final isMobile = screenWidth < 600;
+        return StreamBuilder<List<Project>>(
+          stream: FirebaseService().getProjects(),
+          builder: (context, snap) {
+            if (!snap.hasData) {
+              return const SizedBox(height: 300, child: CustomLoader(text: 'Loading projects...'));
+            }
+            final projects = snap.data!;
 
-        return Column(
-          children: [
-            ShaderMask(
-              shaderCallback: (bounds) => const LinearGradient(
-                colors: [Color(0xFF38BDF8), Color(0xFFA855F7)],
-              ).createShader(bounds),
-              child: Text(
-                "My Masterpieces",
-                style: GoogleFonts.poppins(
-                  fontSize: isMobile ? 28 : 36,
-                  fontWeight: FontWeight.bold,
-                  color: Colors.white,
-                ),
-              ),
-            ).animate().fadeIn(duration: 800.ms).slideX(begin: 0.3),
+            final screenWidth = MediaQuery.of(context).size.width;
+            final isMobile = screenWidth < 600;
 
-            const SizedBox(height: 12),
-            Text(
-              'A showcase of my best work',
-              style: GoogleFonts.poppins(color: Colors.white54, fontSize: 14),
-            ).animate().fadeIn(delay: 200.ms),
-
-            const SizedBox(height: 50),
-
-            if (projects.isEmpty)
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
-                child: Column(
-                  children: [
-                    Text(
-                      'No projects yet. Add some from the Admin Dashboard!',
-                      style: GoogleFonts.poppins(color: Colors.white54, fontSize: 15),
-                      textAlign: TextAlign.center,
+            return Column(
+              children: [
+                ShaderMask(
+                  shaderCallback: (bounds) => const LinearGradient(
+                    colors: [Color(0xFF38BDF8), Color(0xFFA855F7)],
+                  ).createShader(bounds),
+                  child: Text(
+                    "My Masterpieces",
+                    style: GoogleFonts.poppins(
+                      fontSize: isMobile ? 28 : 36,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.white,
                     ),
-                    const MaintenanceEmptySectionFiller(
-                      caption: 'Site polish in progress — projects will shine here soon.',
+                  ),
+                ).animate().fadeIn(duration: 800.ms).slideX(begin: 0.3),
+
+                const SizedBox(height: 12),
+                Text(
+                  'A showcase of my best work',
+                  style: GoogleFonts.poppins(color: Colors.white54, fontSize: 14),
+                ).animate().fadeIn(delay: 200.ms),
+
+                if (projects.isNotEmpty) ...[
+                  const SizedBox(height: 20),
+                  SectionLayoutToggle(
+                    mode: layout,
+                    onChanged: (m) => setState(() => _layoutOverride = m),
+                  ).animate().fadeIn(delay: 280.ms),
+                ],
+
+                const SizedBox(height: 36),
+
+                if (projects.isEmpty)
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
+                    child: Column(
+                      children: [
+                        Text(
+                          'No projects yet. Add some from the Admin Dashboard!',
+                          style: GoogleFonts.poppins(color: Colors.white54, fontSize: 15),
+                          textAlign: TextAlign.center,
+                        ),
+                        const MaintenanceEmptySectionFiller(
+                          caption: 'Site polish in progress — projects will shine here soon.',
+                        ),
+                      ],
                     ),
-                  ],
-                ),
-              )
-            else
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 40.0),
-                child: Wrap(
-                  spacing: isMobile ? 20 : 40,
-                  runSpacing: isMobile ? 20 : 40,
-                  alignment: WrapAlignment.center,
-                  children: projects.asMap().entries.map((entry) {
-                    return WorkCard(
-                      project: entry.value,
-                      index: entry.key,
-                    );
-                  }).toList(),
-                ),
-              ),
-          ],
+                  )
+                else if (layout == PortfolioDisplayMode.wheel)
+                  InfiniteWheelCarousel(
+                    itemCount: projects.length,
+                    height: isMobile ? 520 : 580,
+                    itemBuilder: (context, i) => WorkCard(
+                      project: projects[i],
+                      index: i,
+                      inWheel: true,
+                    ),
+                  )
+                else
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 40.0),
+                    child: Wrap(
+                      spacing: isMobile ? 20 : 40,
+                      runSpacing: isMobile ? 20 : 40,
+                      alignment: WrapAlignment.center,
+                      children: projects.asMap().entries.map((entry) {
+                        return WorkCard(
+                          project: entry.value,
+                          index: entry.key,
+                        );
+                      }).toList(),
+                    ),
+                  ),
+              ],
+            );
+          },
         );
       },
     );
@@ -91,8 +126,14 @@ class WorksSection extends StatelessWidget {
 class WorkCard extends StatefulWidget {
   final Project project;
   final int index;
+  final bool inWheel;
 
-  const WorkCard({super.key, required this.project, required this.index});
+  const WorkCard({
+    super.key,
+    required this.project,
+    required this.index,
+    this.inWheel = false,
+  });
 
   @override
   State<WorkCard> createState() => _WorkCardState();
@@ -171,6 +212,8 @@ class _WorkCardState extends State<WorkCard> {
     final hasLongText = widget.project.description.trim().length > 180;
     final collapsedHeight = isMobile ? 470.0 : 540.0;
     final expandedHeight = isMobile ? 620.0 : 700.0;
+    final cardWidth = widget.inWheel ? (isMobile ? 300.0 : 340.0) : (isMobile ? screenWidth - 48 : 350.0);
+    final cardHeight = widget.inWheel ? (isMobile ? 480.0 : 540.0) : (_isExpanded ? expandedHeight : collapsedHeight);
 
     return MouseRegion(
       onEnter: (_) => setState(() => _isHovered = true),
@@ -181,8 +224,8 @@ class _WorkCardState extends State<WorkCard> {
           transform: Matrix4.identity()
             ..translate(0.0, _isHovered ? -10.0 : 0.0, 0.0)
             ..scale(_isHovered ? 1.04 : 1.0),
-          width: isMobile ? screenWidth - 48 : 350,
-          height: _isExpanded ? expandedHeight : collapsedHeight,
+          width: cardWidth,
+          height: cardHeight,
           decoration: BoxDecoration(
             color: const Color(0xFF1E293B),
             borderRadius: BorderRadius.circular(24),
@@ -356,7 +399,7 @@ class _WorkCardState extends State<WorkCard> {
                               ),
                       ),
                     ),
-                    if (hasLongText) ...[
+                    if (hasLongText && !widget.inWheel) ...[
                       const SizedBox(height: 6),
                       Align(
                         alignment: Alignment.centerLeft,

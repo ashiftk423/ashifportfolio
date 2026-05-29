@@ -1,3 +1,5 @@
+import 'portfolio_display_mode.dart';
+
 class ProfileInfo {
   final String name;
   final String title;
@@ -12,6 +14,10 @@ class ProfileInfo {
 
   /// When true, public portfolio shows playful maintenance banners (site stays usable).
   final bool maintenanceMode;
+
+  /// Default public layout for Projects and Certificates sections.
+  final PortfolioDisplayMode projectsDisplayMode;
+  final PortfolioDisplayMode certificatesDisplayMode;
 
   /// First phone for legacy reads / quick display.
   String get phone => phones.isNotEmpty ? phones.first : '';
@@ -29,6 +35,8 @@ class ProfileInfo {
     this.cvUrl = '',
     this.photoUrl = '',
     this.maintenanceMode = false,
+    this.projectsDisplayMode = PortfolioDisplayMode.grid,
+    this.certificatesDisplayMode = PortfolioDisplayMode.grid,
   })  : phones = List.unmodifiable(_normalizeList(phones)),
         whatsapps = List.unmodifiable(_normalizeList(whatsapps));
 
@@ -68,6 +76,8 @@ class ProfileInfo {
       cvUrl: map['cvUrl'] ?? '',
       photoUrl: map['photoUrl'] ?? '',
       maintenanceMode: map['maintenanceMode'] == true,
+      projectsDisplayMode: PortfolioDisplayMode.fromFirestore(map['projectsDisplayMode']),
+      certificatesDisplayMode: PortfolioDisplayMode.fromFirestore(map['certificatesDisplayMode']),
     );
   }
 
@@ -85,6 +95,8 @@ class ProfileInfo {
       'cvUrl': cvUrl,
       'photoUrl': photoUrl,
       'maintenanceMode': maintenanceMode,
+      'projectsDisplayMode': projectsDisplayMode.firestoreValue,
+      'certificatesDisplayMode': certificatesDisplayMode.firestoreValue,
     };
   }
 }

@@ -1,3 +1,5 @@
+import 'dart:ui' as ui;
+
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -349,31 +351,66 @@ class CertificateThumbnail extends StatelessWidget {
       return const MenAtWorkCardPlaceholder();
     }
 
-    return ColoredBox(
-      color: const Color(0xFF0F172A),
-      child: Padding(
-        padding: const EdgeInsets.all(10),
-        child: Image.network(
-          imageUrl!,
-          fit: BoxFit.contain,
-          width: double.infinity,
-          height: double.infinity,
-          loadingBuilder: (context, child, progress) {
-            if (progress == null) return child;
-            return const Center(
-              child: SizedBox(
-                width: 28,
-                height: 28,
-                child: CircularProgressIndicator(
-                  strokeWidth: 2.5,
-                  color: Color(0xFF38BDF8),
-                ),
-              ),
-            );
-          },
-          errorBuilder: (_, __, ___) => const MenAtWorkCardPlaceholder(),
+    return Stack(
+      fit: StackFit.expand,
+      children: [
+        Positioned.fill(
+          child: Image.network(
+            imageUrl!,
+            fit: BoxFit.cover,
+            alignment: Alignment.center,
+            errorBuilder: (_, __, ___) => const ColoredBox(color: Color(0xFF0F172A)),
+          ),
         ),
-      ),
+        Positioned.fill(
+          child: ImageFiltered(
+            imageFilter: ui.ImageFilter.blur(sigmaX: 24, sigmaY: 24),
+            child: Image.network(
+              imageUrl!,
+              fit: BoxFit.cover,
+              alignment: Alignment.center,
+              errorBuilder: (_, __, ___) => const SizedBox.shrink(),
+            ),
+          ),
+        ),
+        Positioned.fill(
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [
+                  const Color(0xFF0F172A).withValues(alpha: 0.25),
+                  const Color(0xFF0F172A).withValues(alpha: 0.55),
+                ],
+              ),
+            ),
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsets.all(10),
+          child: Image.network(
+            imageUrl!,
+            fit: BoxFit.contain,
+            width: double.infinity,
+            height: double.infinity,
+            loadingBuilder: (context, child, progress) {
+              if (progress == null) return child;
+              return const Center(
+                child: SizedBox(
+                  width: 28,
+                  height: 28,
+                  child: CircularProgressIndicator(
+                    strokeWidth: 2.5,
+                    color: Color(0xFF38BDF8),
+                  ),
+                ),
+              );
+            },
+            errorBuilder: (_, __, ___) => const MenAtWorkCardPlaceholder(),
+          ),
+        ),
+      ],
     );
   }
 }
