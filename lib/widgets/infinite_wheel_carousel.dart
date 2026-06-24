@@ -3,7 +3,7 @@ import 'package:flutter/services.dart';
 
 import '../models/portfolio_display_mode.dart';
 
-/// Infinite horizontal wheel — snaps each item to center, side fades, haptics on settle.
+/// Infinite horizontal wheel — snaps each item to center, neighbour cards peek on sides.
 class InfiniteWheelCarousel extends StatefulWidget {
   const InfiniteWheelCarousel({
     super.key,
@@ -25,8 +25,6 @@ class InfiniteWheelCarousel extends StatefulWidget {
 }
 
 class _InfiniteWheelCarouselState extends State<InfiniteWheelCarousel> {
-  static const _bg = Color(0xFF0F172A);
-
   PageController? _controller;
   int _lastHapticIndex = -1;
 
@@ -52,9 +50,17 @@ class _InfiniteWheelCarouselState extends State<InfiniteWheelCarousel> {
   void _ensureController() {
     if (_controller != null || _count == 0) return;
     final width = MediaQuery.sizeOf(context).width;
-    final fraction = widget.viewportFraction ?? (width < 600 ? 0.82 : 0.68);
+    final fraction = widget.viewportFraction ?? _defaultViewportFraction(width);
     final mid = _count * widget.loopMultiplier ~/ 2;
     _controller = PageController(viewportFraction: fraction, initialPage: mid);
+  }
+
+  /// Smaller center slice on wide screens so neighbour cards peek on both sides.
+  static double _defaultViewportFraction(double width) {
+    if (width < 600) return 0.84;
+    if (width < 900) return 0.68;
+    if (width < 1200) return 0.58;
+    return 0.50;
   }
 
   @override
@@ -89,74 +95,38 @@ class _InfiniteWheelCarouselState extends State<InfiniteWheelCarousel> {
 
     return SizedBox(
       height: widget.height,
-      child: Stack(
-        alignment: Alignment.center,
-        children: [
-          PageView.builder(
-            controller: controller,
-            physics: const BouncingScrollPhysics(),
-            onPageChanged: _onPageChanged,
-            itemBuilder: (context, page) {
-              final index = page % _count;
-              return AnimatedBuilder(
-                animation: controller,
-                builder: (context, child) {
-                  double focus = 1;
-                  if (controller.position.haveDimensions) {
-                    final delta = (controller.page! - page).abs();
-                    focus = (1 - delta * 0.22).clamp(0.78, 1.0);
-                  }
-                  return Center(
-                    child: Transform.scale(
-                      scale: Curves.easeOut.transform(focus),
-                      child: Opacity(
-                        opacity: (0.45 + focus * 0.55).clamp(0.45, 1.0),
-                        child: child,
-                      ),
-                    ),
-                  );
-                },
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 6),
-                  child: widget.itemBuilder(context, index),
+      child: PageView.builder(
+        controller: controller,
+        clipBehavior: Clip.none,
+        physics: const BouncingScrollPhysics(),
+        onPageChanged: _onPageChanged,
+        itemBuilder: (context, page) {
+          final index = page % _count;
+          return AnimatedBuilder(
+            animation: controller,
+            builder: (context, child) {
+              double delta = 0;
+              if (controller.position.haveDimensions) {
+                delta = (controller.page! - page).abs();
+              }
+              final focus = (1 - delta * 0.14).clamp(0.86, 1.0);
+              final opacity = (0.78 + (1 - delta) * 0.22).clamp(0.78, 1.0);
+              return Center(
+                child: Transform.scale(
+                  scale: Curves.easeOut.transform(focus),
+                  child: Opacity(
+                    opacity: opacity,
+                    child: child,
+                  ),
                 ),
               );
             },
-          ),
-          Positioned.fill(
-            child: IgnorePointer(
-              child: Row(
-                children: [
-                  _edgeFade(Alignment.centerLeft),
-                  const Expanded(child: SizedBox()),
-                  _edgeFade(Alignment.centerRight),
-                ],
-              ),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 8),
+              child: widget.itemBuilder(context, index),
             ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _edgeFade(Alignment align) {
-    final begin = align == Alignment.centerLeft ? Alignment.centerLeft : Alignment.centerRight;
-    final end = align == Alignment.centerLeft ? Alignment.centerRight : Alignment.centerLeft;
-    return Expanded(
-      flex: 2,
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            begin: begin,
-            end: end,
-            colors: [
-              _bg,
-              _bg.withValues(alpha: 0.85),
-              _bg.withValues(alpha: 0),
-            ],
-            stops: const [0, 0.45, 1],
-          ),
-        ),
+          );
+        },
       ),
     );
   }
