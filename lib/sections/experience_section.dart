@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../models/portfolio_models.dart';
-import '../services/firebase_service.dart';
+import '../services/portfolio_data_service.dart';
 import '../widgets/custom_loader.dart';
 import '../widgets/maintenance_public_layer.dart';
 
@@ -12,7 +12,7 @@ class ExperienceSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return StreamBuilder<List<Experience>>(
-      stream: FirebaseService().getExperiences(),
+      stream: PortfolioDataService.instance.getExperiences(),
       builder: (context, snap) {
         if (!snap.hasData) {
           return const SizedBox(height: 200, child: CustomLoader(text: 'Loading experience...'));

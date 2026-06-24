@@ -10,7 +10,7 @@ import 'sections/contact_section.dart';
 import 'sections/social_section.dart';
 import 'sections/experience_section.dart';
 import 'sections/certificates_section.dart';
-import 'services/firebase_service.dart';
+import 'services/portfolio_data_service.dart';
 import 'widgets/maintenance_public_layer.dart';
 import 'widgets/keyboard_scroll_shortcuts.dart';
 import 'widgets/portfolio_image_warmup.dart';
@@ -34,7 +34,7 @@ class _PortfolioScreenState extends State<PortfolioScreen> {
   @override
   Widget build(BuildContext context) {
     return StreamBuilder<ProfileInfo>(
-      stream: FirebaseService().getProfileInfo(),
+      stream: PortfolioDataService.instance.getProfileInfo(),
       builder: (context, snap) {
         final maintenance = snap.data?.maintenanceMode ?? false;
         return PortfolioImageWarmup(

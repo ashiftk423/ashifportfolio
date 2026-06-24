@@ -5,12 +5,14 @@ import 'package:firebase_core/firebase_core.dart';
 import 'firebase_options.dart';
 
 import 'portfolio_screen.dart';
+import 'services/portfolio_data_service.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(
     options: DefaultFirebaseOptions.currentPlatform,
   );
+  await PortfolioDataService.instance.init();
   runApp(const MyApp());
 }
 

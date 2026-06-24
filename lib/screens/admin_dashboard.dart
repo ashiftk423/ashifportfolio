@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:file_picker/file_picker.dart';
@@ -6,6 +7,7 @@ import 'package:google_fonts/google_fonts.dart';
 import '../models/portfolio_models.dart';
 import '../models/portfolio_display_mode.dart';
 import '../services/firebase_service.dart';
+import '../services/portfolio_snapshot_exporter.dart';
 import '../widgets/keyboard_scroll_shortcuts.dart';
 
 class AdminDashboard extends StatefulWidget {
@@ -19,6 +21,41 @@ class _AdminDashboardState extends State<AdminDashboard> {
   int _selectedTab = 0;
   final _service = FirebaseService();
   final List<String> _tabs = ['Info', 'Projects', 'Skills', 'Socials', 'Certificates', 'Experience'];
+  bool _exportingSnapshot = false;
+
+  Future<void> _exportSiteSnapshot() async {
+    setState(() => _exportingSnapshot = true);
+    try {
+      final snapshot = await PortfolioSnapshotExporter().fetch();
+      final json = snapshot.toJsonString();
+      await Clipboard.setData(ClipboardData(text: json));
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            'Site snapshot copied to clipboard. Paste into assets/data/portfolio_snapshot.json, then redeploy GitHub Pages.',
+            style: GoogleFonts.poppins(),
+          ),
+          backgroundColor: const Color(0xFF1E293B),
+          duration: const Duration(seconds: 8),
+        ),
+      );
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            'Export failed: $e\nIf Firestore rules block reads, merge portfolio rules in Firebase Console first.',
+            style: GoogleFonts.poppins(),
+          ),
+          backgroundColor: Colors.redAccent,
+          duration: const Duration(seconds: 10),
+        ),
+      );
+    } finally {
+      if (mounted) setState(() => _exportingSnapshot = false);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -28,6 +65,17 @@ class _AdminDashboardState extends State<AdminDashboard> {
         backgroundColor: const Color(0xFF1E293B),
         title: Text('Admin Dashboard', style: GoogleFonts.poppins(color: Colors.white, fontWeight: FontWeight.bold)),
         actions: [
+          IconButton(
+            tooltip: 'Export site snapshot (for GitHub Pages)',
+            onPressed: _exportingSnapshot ? null : _exportSiteSnapshot,
+            icon: _exportingSnapshot
+                ? const SizedBox(
+                    width: 22,
+                    height: 22,
+                    child: CircularProgressIndicator(strokeWidth: 2, color: Color(0xFF38BDF8)),
+                  )
+                : const Icon(Icons.download_rounded, color: Color(0xFF38BDF8)),
+          ),
           IconButton(
             icon: const Icon(Icons.logout_rounded, color: Colors.white70),
             onPressed: () async {

@@ -5,7 +5,7 @@ import 'package:flutter_animate/flutter_animate.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../models/portfolio_models.dart';
-import '../services/firebase_service.dart';
+import '../services/portfolio_data_service.dart';
 import '../widgets/custom_loader.dart';
 
 class ContactSection extends StatelessWidget {
@@ -14,7 +14,7 @@ class ContactSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return StreamBuilder<ProfileInfo>(
-      stream: FirebaseService().getProfileInfo(),
+      stream: PortfolioDataService.instance.getProfileInfo(),
       builder: (context, snap) {
         if (!snap.hasData) {
           return const SizedBox(height: 200, child: CustomLoader(text: 'Loading contact...'));

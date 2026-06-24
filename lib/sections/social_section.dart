@@ -3,7 +3,7 @@ import 'package:flutter_animate/flutter_animate.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../models/portfolio_models.dart';
-import '../services/firebase_service.dart';
+import '../services/portfolio_data_service.dart';
 import '../widgets/maintenance_public_layer.dart';
 import '../widgets/portfolio_network_image.dart';
 
@@ -13,7 +13,7 @@ class SocialSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return StreamBuilder<List<SocialLink>>(
-      stream: FirebaseService().getSocialLinks(),
+      stream: PortfolioDataService.instance.getSocialLinks(),
       builder: (context, snap) {
         if (!snap.hasData) {
           return const SizedBox.shrink();

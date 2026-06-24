@@ -3,7 +3,7 @@ import 'package:flutter_animate/flutter_animate.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../models/portfolio_models.dart';
 import '../models/portfolio_display_mode.dart';
-import '../services/firebase_service.dart';
+import '../services/portfolio_data_service.dart';
 import '../widgets/custom_loader.dart';
 import '../widgets/infinite_wheel_carousel.dart';
 import '../widgets/maintenance_public_layer.dart';
@@ -22,13 +22,13 @@ class _CertificatesSectionState extends State<CertificatesSection> {
   @override
   Widget build(BuildContext context) {
     return StreamBuilder<ProfileInfo>(
-      stream: FirebaseService().getProfileInfo(),
+      stream: PortfolioDataService.instance.getProfileInfo(),
       builder: (context, profileSnap) {
         final defaultLayout = profileSnap.data?.certificatesDisplayMode ?? PortfolioDisplayMode.grid;
         final layout = _layoutOverride ?? defaultLayout;
 
         return StreamBuilder<List<Certificate>>(
-          stream: FirebaseService().getCertificates(),
+          stream: PortfolioDataService.instance.getCertificates(),
           builder: (context, snap) {
             if (!snap.hasData) {
               return const SizedBox(height: 200, child: CustomLoader(text: 'Loading certificates...'));

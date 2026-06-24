@@ -3,7 +3,7 @@ import 'package:flutter_animate/flutter_animate.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'dart:math' as math;
 import '../models/portfolio_models.dart';
-import '../services/firebase_service.dart';
+import '../services/portfolio_data_service.dart';
 import '../widgets/custom_loader.dart';
 import '../widgets/portfolio_network_image.dart';
 
@@ -13,7 +13,7 @@ class SkillsSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return StreamBuilder<List<Skill>>(
-      stream: FirebaseService().getSkills(),
+      stream: PortfolioDataService.instance.getSkills(),
       builder: (context, snap) {
         if (!snap.hasData) {
           return const SizedBox(height: 200, child: CustomLoader(text: 'Loading skills...'));
