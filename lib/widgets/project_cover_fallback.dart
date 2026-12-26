@@ -9,7 +9,9 @@ String? projectCoverAssetFor(String heading) {
   if (key.contains('licenc') || key.contains('licens')) {
     return 'assets/images/projects/licencing_software.png';
   }
-  if (key.contains('labonitta')) return 'assets/images/projects/labonitta.png';
+  if (key.contains('labonitta') || key.contains('labhonitta')) {
+    return 'assets/images/projects/labonitta.png';
+  }
   if (key.contains('mizhi')) return 'assets/images/projects/mizhionline.png';
   if (key.contains('kattar')) return 'assets/images/projects/kattar.png';
   if (key.contains('buddy')) return 'assets/images/projects/buddy_bag.png';

@@ -161,6 +161,26 @@ class _WorkCardState extends State<WorkCard> {
     _loadImageKinds();
   }
 
+  @override
+  void didUpdateWidget(covariant WorkCard oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.project.images.join('|') == widget.project.images.join('|')) return;
+    _timer?.cancel();
+    _timer = null;
+    _currentImageIndex = 0;
+    if (_pageController.hasClients) {
+      _pageController.jumpToPage(0);
+    }
+    _imageKinds = widget.project.images.isEmpty
+        ? const []
+        : List.filled(widget.project.images.length, ScreenshotKind.tablet);
+    if (widget.project.images.isNotEmpty) {
+      PortfolioImageCache.warmUrls(widget.project.images);
+      _loadImageKinds();
+    }
+    if (widget.project.images.length > 1) _startTimer();
+  }
+
   Future<void> _loadImageKinds() async {
     if (widget.project.images.isEmpty) return;
     final kinds = await loadKindsForUrls(widget.project.images);

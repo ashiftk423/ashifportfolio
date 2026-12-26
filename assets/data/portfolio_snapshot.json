@@ -25,11 +25,11 @@
     {
       "id": "RVozxjTlcgD0aPqhP7aD",
       "order": 1,
-      "heading": "Labonitta Website",
+      "heading": "Labhonitta Website",
       "description": "• Developed and launched a professional website for a beauty studio and makeup academy.\n• Implemented responsive layouts and business-focused website sections to establish an online presence.",
-      "link": null,
+      "link": "https://labhonitta.com/",
       "images": [
-        "https://firebasestorage.googleapis.com/v0/b/ashifportfolio-27f49.firebasestorage.app/o/projects%2F9f6e292de6_labonitta.png?alt=media&token=d765950a-4c23-43b5-b18b-b7426e07b9fa"
+        "https://firebasestorage.googleapis.com/v0/b/ashifportfolio-27f49.firebasestorage.app/o/projects%2Ff61d6164d9_labhonitta-home.jpg?alt=media&token=a950f57e-e79b-4e95-8763-67af36de5205"
       ]
     },
     {
@@ -48,7 +48,7 @@
     {
       "id": "3JYXofTD5CRBezbrm4tN",
       "images": [
-        "https://firebasestorage.googleapis.com/v0/b/ashifportfolio-27f49.firebasestorage.app/o/projects%2Faf9057b2f5_mizhionline.png?alt=media&token=396226ff-6c5f-49f8-98fa-831eefe42543"
+        "https://firebasestorage.googleapis.com/v0/b/ashifportfolio-27f49.firebasestorage.app/o/projects%2F97dbf26dc0_mizhi_user.png?alt=media&token=c7c99e59-bf0a-4773-aee1-7691b002c7f8"
       ],
       "order": 3,
       "heading": "MizhiOnline",
@@ -61,14 +61,14 @@
       "heading": "Kattar",
       "description": "• Contributing to the development of a business-oriented software product.\n• Working on application architecture and implementation of software functionalities.",
       "images": [
-        "https://firebasestorage.googleapis.com/v0/b/ashifportfolio-27f49.firebasestorage.app/o/projects%2F2b0b1a0e3f_kattar.png?alt=media&token=a2fb51a1-b2b9-472d-99df-354ff0e7e503"
+        "https://firebasestorage.googleapis.com/v0/b/ashifportfolio-27f49.firebasestorage.app/o/projects%2F127681ac57_kattar.png?alt=media&token=b8f0d061-ee98-49ef-bf54-44a320d1043b"
       ],
       "order": 4
     },
     {
       "id": "26kB706E2kOH3dY8uCj9",
       "images": [
-        "https://firebasestorage.googleapis.com/v0/b/ashifportfolio-27f49.firebasestorage.app/o/projects%2Fd4305d7421_buddy_bag.png?alt=media&token=07b426e5-740c-407b-b782-748f55b160dc"
+        "https://firebasestorage.googleapis.com/v0/b/ashifportfolio-27f49.firebasestorage.app/o/projects%2F713ef6b35b_buddy_bag.png?alt=media&token=d6e16d32-6240-4327-b293-cbe405f285ee"
       ],
       "description": "• Developing a business management platform for service-based businesses, including AC servicing and maintenance providers.\n• Working on digital workflows for managing business operations and service-related activities.",
       "order": 5,
@@ -82,20 +82,24 @@
       "order": 6,
       "description": "• Developing an integrated business management system designed to manage business operations from a single platform.\n• Working on modules for enquiries, inventory, staff management, billing, payments, and business workflows.\n• Building scalable architecture with role-based access and centralized business management capabilities.",
       "images": [
-        "https://firebasestorage.googleapis.com/v0/b/ashifportfolio-27f49.firebasestorage.app/o/projects%2F6fac3955df_vstack_business_os.png?alt=media&token=567b44cd-de34-4008-926e-ffbf32d5d46b"
+        "https://firebasestorage.googleapis.com/v0/b/ashifportfolio-27f49.firebasestorage.app/o/projects%2F4145212cf1_vstack_os.png?alt=media&token=f70beb91-b702-42cd-ba05-6b3a6cce4662"
       ]
     },
     {
       "id": "zo0Yk1vhFb0TGFZjhpex",
       "link": null,
       "heading": "Licensing Software",
-      "images": [],
+      "images": [
+        "https://firebasestorage.googleapis.com/v0/b/ashifportfolio-27f49.firebasestorage.app/o/projects%2F4604df837e_invotechlicensemanager.png?alt=media&token=4b4b0243-3adc-4814-93e8-fd62a38cee25"
+      ],
       "description": "• Developed a software licensing and protection system for VSTACK IT SOLUTIONS to prevent unauthorized software usage.\n• Implemented secure license generation, activation workflows, and machine-specific verification mechanisms.\n• Currently used to protect and manage licensing for QuickRent and other business software solutions.",
       "order": 7
     },
     {
       "id": "qevc7J5x95s46lbUwztp",
-      "images": [],
+      "images": [
+        "https://firebasestorage.googleapis.com/v0/b/ashifportfolio-27f49.firebasestorage.app/o/projects%2Fd764fe1c4f_amy.png?alt=media&token=4e9db607-ce63-4f12-9cf8-4fd64d5beb3e"
+      ],
       "link": null,
       "description": "• Developing an AI cognitive assistant architecture with contextual memory and intelligent interaction workflows.\n• Built a cross-platform AI ecosystem using Flutter for mobile, desktop, and interactive interfaces.\n• Developed local AI processing architecture using C#, Python, and SQLite to support offline intelligence and memory persistence.\n• Designed modular AI architecture for future integration with automation systems and humanoid robotics.\n• Presented the AI assistant concept during the AI Robotics Pitch-E-Thon conducted by CC Robotics, Kakkanad, and received certification in Humanoid Robotics.",
       "heading": "Project Amy",
@@ -103,7 +107,10 @@
     },
     {
       "id": "mzmxscLClam7c06e6Ndx",
-      "images": [],
+      "images": [
+        "https://firebasestorage.googleapis.com/v0/b/ashifportfolio-27f49.firebasestorage.app/o/projects%2F61200c1a63_qrbite_biller.png?alt=media&token=ebd0eab9-e353-4b3f-809c-c6c1e871fb40",
+        "https://firebasestorage.googleapis.com/v0/b/ashifportfolio-27f49.firebasestorage.app/o/projects%2F84105b741b_qrbite_admin.png?alt=media&token=b62e9aa2-f8fc-41e9-a4d8-84b7a6d727ba"
+      ],
       "link": null,
       "description": "• Developed a restaurant POS ecosystem including desktop billing software, worker mobile application, and QR-based web menu platform.\n• Implemented billing, stock management, table-wise order handling, and real-time order synchronization.\n• Built a worker application for live order taking with instant updates to the billing system.\n• Designed a QR-based digital menu system allowing customers to access live menus directly from restaurant tables.\n• Created admin features for menu management, restaurant table configuration, and operational tracking.\n• Developed the Flutter application ecosystem independently as the primary Flutter developer.",
       "order": 9,
