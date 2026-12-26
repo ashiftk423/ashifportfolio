@@ -3,11 +3,14 @@ import 'dart:developer' as developer;
 
 import '../models/portfolio_models.dart';
 import '../models/portfolio_snapshot.dart';
+import 'firebase_service.dart';
 
-/// Public portfolio reads from bundled JSON — works when Firestore rules block visitors.
+/// Public portfolio reads live Firestore, with the bundled snapshot as fallback.
 class PortfolioDataService {
   PortfolioDataService._();
   static final PortfolioDataService instance = PortfolioDataService._();
+
+  final FirebaseService _firebase = FirebaseService();
 
   PortfolioSnapshot _snapshot = PortfolioSnapshot.empty();
   bool _ready = false;
@@ -20,8 +23,8 @@ class PortfolioDataService {
     if (!_readyCompleter.isCompleted) _readyCompleter.complete();
     developer.log(
       _snapshot.isEmpty
-          ? 'No local snapshot — export from Admin while logged in, save to assets/data/portfolio_snapshot.json'
-          : 'Loaded portfolio snapshot (${_snapshot.exportedAt?.toIso8601String() ?? "no date"})',
+          ? 'No local snapshot loaded; live Firestore is the primary source.'
+          : 'Loaded fallback snapshot (${_snapshot.exportedAt?.toIso8601String() ?? "no date"})',
       name: 'PortfolioDataService',
     );
   }
@@ -34,21 +37,52 @@ class PortfolioDataService {
     _snapshot = snapshot;
   }
 
+  Stream<T> _liveOrSnapshot<T>(Stream<T> live, T Function() fallback, String label) async* {
+    await ensureReady();
+    yield fallback();
+    try {
+      yield* live;
+    } catch (error, stackTrace) {
+      developer.log(
+        'Live $label read failed; using snapshot fallback.',
+        name: 'PortfolioDataService',
+        error: error,
+        stackTrace: stackTrace,
+      );
+      yield fallback();
+    }
+  }
+
   Stream<ProfileInfo> getProfileInfo() =>
-      Stream.fromFuture(ensureReady().then((_) => _snapshot.profile));
+      _liveOrSnapshot(_firebase.getProfileInfo(), () => _snapshot.profile, 'ProfileInfo');
 
-  Stream<List<Project>> getProjects() =>
-      Stream.fromFuture(ensureReady().then((_) => List<Project>.from(_snapshot.projects)));
+  Stream<List<Project>> getProjects() => _liveOrSnapshot(
+        _firebase.getProjects(),
+        () => List<Project>.from(_snapshot.projects),
+        'Projects',
+      );
 
-  Stream<List<Skill>> getSkills() =>
-      Stream.fromFuture(ensureReady().then((_) => List<Skill>.from(_snapshot.skills)));
+  Stream<List<Skill>> getSkills() => _liveOrSnapshot(
+        _firebase.getSkills(),
+        () => List<Skill>.from(_snapshot.skills),
+        'Skills',
+      );
 
-  Stream<List<SocialLink>> getSocialLinks() =>
-      Stream.fromFuture(ensureReady().then((_) => List<SocialLink>.from(_snapshot.socialLinks)));
+  Stream<List<SocialLink>> getSocialLinks() => _liveOrSnapshot(
+        _firebase.getSocialLinks(),
+        () => List<SocialLink>.from(_snapshot.socialLinks),
+        'SocialLinks',
+      );
 
-  Stream<List<Certificate>> getCertificates() =>
-      Stream.fromFuture(ensureReady().then((_) => List<Certificate>.from(_snapshot.certificates)));
+  Stream<List<Certificate>> getCertificates() => _liveOrSnapshot(
+        _firebase.getCertificates(),
+        () => List<Certificate>.from(_snapshot.certificates),
+        'Certificates',
+      );
 
-  Stream<List<Experience>> getExperiences() =>
-      Stream.fromFuture(ensureReady().then((_) => List<Experience>.from(_snapshot.experiences)));
+  Stream<List<Experience>> getExperiences() => _liveOrSnapshot(
+        _firebase.getExperiences(),
+        () => List<Experience>.from(_snapshot.experiences),
+        'Experiences',
+      );
 }
