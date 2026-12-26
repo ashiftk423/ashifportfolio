@@ -85,4 +85,10 @@ class PortfolioDataService {
         () => List<Experience>.from(_snapshot.experiences),
         'Experiences',
       );
+
+  Stream<List<Education>> getEducation() => _liveOrSnapshot(
+        _firebase.getEducation(),
+        () => List<Education>.from(_snapshot.education),
+        'Education',
+      );
 }

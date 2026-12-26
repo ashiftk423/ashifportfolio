@@ -101,12 +101,20 @@ class ProfileInfo {
   }
 }
 
+int portfolioOrder(Map<String, dynamic> map) {
+  final raw = map['order'];
+  if (raw is int) return raw;
+  if (raw is num) return raw.toInt();
+  return 999;
+}
+
 class Project {
   final String id;
   final String heading;
   final String description;
   final List<String> images;
   final String? link;
+  final int order;
 
   Project({
     required this.id,
@@ -114,6 +122,7 @@ class Project {
     required this.description,
     required this.images,
     this.link,
+    this.order = 999,
   });
 
   factory Project.fromMap(String id, Map<String, dynamic> map) {
@@ -123,6 +132,7 @@ class Project {
       description: map['description'] ?? '',
       images: List<String>.from(map['images'] ?? []),
       link: map['link'],
+      order: portfolioOrder(map),
     );
   }
 
@@ -132,6 +142,7 @@ class Project {
       'description': description,
       'images': images,
       'link': link,
+      'order': order,
     };
   }
 }
@@ -140,11 +151,13 @@ class Skill {
   final String id;
   final String name;
   final String imageUrl;
+  final int order;
 
   Skill({
     required this.id,
     required this.name,
     required this.imageUrl,
+    this.order = 999,
   });
 
   factory Skill.fromMap(String id, Map<String, dynamic> map) {
@@ -152,6 +165,7 @@ class Skill {
       id: id,
       name: map['name'] ?? '',
       imageUrl: map['imageUrl'] ?? '',
+      order: portfolioOrder(map),
     );
   }
 
@@ -159,6 +173,7 @@ class Skill {
     return {
       'name': name,
       'imageUrl': imageUrl,
+      'order': order,
     };
   }
 }
@@ -239,6 +254,7 @@ class Experience {
   final String company;
   final String duration;
   final String description;
+  final int order;
 
   Experience({
     required this.id,
@@ -246,6 +262,7 @@ class Experience {
     required this.company,
     required this.duration,
     this.description = '',
+    this.order = 999,
   });
 
   factory Experience.fromMap(String id, Map<String, dynamic> map) {
@@ -255,6 +272,7 @@ class Experience {
       company: map['company'] ?? '',
       duration: map['duration'] ?? '',
       description: map['description'] ?? '',
+      order: portfolioOrder(map),
     );
   }
 
@@ -264,6 +282,50 @@ class Experience {
       'company': company,
       'duration': duration,
       'description': description,
+      'order': order,
+    };
+  }
+}
+
+class Education {
+  final String id;
+  final String degree;
+  final String institution;
+  final String duration;
+  final String location;
+  final String detail;
+  final int order;
+
+  Education({
+    required this.id,
+    required this.degree,
+    required this.institution,
+    required this.duration,
+    this.location = '',
+    this.detail = '',
+    this.order = 999,
+  });
+
+  factory Education.fromMap(String id, Map<String, dynamic> map) {
+    return Education(
+      id: id,
+      degree: map['degree'] ?? '',
+      institution: map['institution'] ?? '',
+      duration: map['duration'] ?? '',
+      location: map['location'] ?? '',
+      detail: map['detail'] ?? '',
+      order: portfolioOrder(map),
+    );
+  }
+
+  Map<String, dynamic> toMap() {
+    return {
+      'degree': degree,
+      'institution': institution,
+      'duration': duration,
+      'location': location,
+      'detail': detail,
+      'order': order,
     };
   }
 }

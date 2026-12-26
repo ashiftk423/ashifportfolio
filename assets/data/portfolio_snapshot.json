@@ -1,41 +1,116 @@
 {
   "version": 1,
-  "exportedAt": "2026-12-26T09:34:13.391209Z",
+  "exportedAt": "2026-12-26T14:14:40.625767+00:00",
   "profile": {
-    "cvUrl": "https://firebasestorage.googleapis.com/v0/b/ashifportfolio-27f49.firebasestorage.app/o/info%2Fcv%2F1779863908942_Ashif%20saheer.pdf?alt=media&token=30b5c5aa-86ab-4dd6-b8a3-93b2cb04e4b9",
-    "phone": "+91 9633044756",
+    "whatsapp": "+919633044756",
+    "projectsDisplayMode": "grid",
     "title": "Flutter Developer",
     "email": "ashifzaheer423@gmail.com",
-    "projectsDisplayMode": "grid",
-    "whatsapp": "+919633044756",
-    "certificatesDisplayMode": "grid",
-    "photoUrl": "https://firebasestorage.googleapis.com/v0/b/ashifportfolio-27f49.firebasestorage.app/o/info%2Fphotos%2F1778337863613_1000370606.jpg?alt=media&token=7076b341-0b73-4aad-b47c-116da7a00115",
-    "name": "Ashif",
+    "cvUrl": "https://firebasestorage.googleapis.com/v0/b/ashifportfolio-27f49.firebasestorage.app/o/info%2Fcv%2F0a65b52cda_Ashif_Saheer_CV.pdf?alt=media&token=8f16e663-3efc-4eaa-8acb-22607c02518d",
     "phones": [
-      "+91 9633044756"
+      "+91 9633044756",
+      "+966 0531142880"
     ],
+    "certificatesDisplayMode": "grid",
+    "maintenanceMode": false,
+    "name": "Ashif Saheer T",
     "whatsapps": [
       "+919633044756"
     ],
-    "description": "Software Developer at VSTACK Business SOLUTIONS\nPassionate software developer with expertise in Flutter and cross-platform application development. Experienced in building scalable mobile, desktop, web, and backend solutions using Flutter, Firebase, .NET, SQL Server, and Python. Successfully delivered production-ready POS systems, CRM platforms, booking applications, business management systems, and AI-powered solutions. Leading the Development Department at VSTACK IT SOLUTIONS, driving technical decisions, software architecture, and product innovation.",
-    "maintenanceMode": false
+    "photoUrl": "https://firebasestorage.googleapis.com/v0/b/ashifportfolio-27f49.firebasestorage.app/o/info%2Fphotos%2F1778337863613_1000370606.jpg?alt=media&token=7076b341-0b73-4aad-b47c-116da7a00115",
+    "phone": "+91 9633044756",
+    "description": "Head of Development at VSTACK IT SOLUTIONS\nFlutter developer building cross-platform mobile, desktop, and web applications. Experienced with Flutter, Firebase, Dart, C#, Python, .NET, SQLite, and SQL Server. Delivered POS, CRM, billing, rental, and business management systems, along with AI assistant work on Project Amy. Leading planning, architecture, and development for in-house products and client projects."
   },
   "projects": [
     {
+      "id": "RVozxjTlcgD0aPqhP7aD",
+      "order": 1,
+      "heading": "Labonitta Website",
+      "description": "• Developed and launched a professional website for a beauty studio and makeup academy.\n• Implemented responsive layouts and business-focused website sections to establish an online presence.",
+      "link": null,
+      "images": [
+        "https://firebasestorage.googleapis.com/v0/b/ashifportfolio-27f49.firebasestorage.app/o/projects%2F9f6e292de6_labonitta.png?alt=media&token=d765950a-4c23-43b5-b18b-b7426e07b9fa"
+      ]
+    },
+    {
       "id": "8JZJ60vXWcHLNnWA15N9",
       "link": null,
-      "heading": "QuickRentApp",
-      "description": "its a multi platform billing software for rental shops . \n• Built a rental shop billing and stock management software for VSTACK IT SOLUTIONS• Implemented inventory management, billing workflows, and customer tracking systems• Designed compatibility for desktop systems and Android tablet devices• Focused on operational efficiency and responsive business workflows",
       "images": [
         "https://firebasestorage.googleapis.com/v0/b/ashifportfolio-27f49.firebasestorage.app/o/projects%2F1778283213166_1000364116.png?alt=media&token=890787a3-4766-42bb-bc55-9761d14372ca",
         "https://firebasestorage.googleapis.com/v0/b/ashifportfolio-27f49.firebasestorage.app/o/projects%2F1778283215304_1000364117.png?alt=media&token=85e290a3-c97f-401e-a36b-84bc7e704e1b",
         "https://firebasestorage.googleapis.com/v0/b/ashifportfolio-27f49.firebasestorage.app/o/projects%2F1778283216448_1000364118.png?alt=media&token=c65ccfca-2f21-49e5-b6e1-4e16ab564cf0",
         "https://firebasestorage.googleapis.com/v0/b/ashifportfolio-27f49.firebasestorage.app/o/projects%2F1778283218184_1000364119.png?alt=media&token=ee6f0685-2c27-4466-b39e-331f23917344"
+      ],
+      "heading": "QuickRent",
+      "order": 2,
+      "description": "• Developing rental shop billing and stock management software.\n• Implementing inventory management, billing workflows, and customer tracking systems.\n• Designing compatibility for desktop systems and Android tablet devices."
+    },
+    {
+      "id": "3JYXofTD5CRBezbrm4tN",
+      "images": [
+        "https://firebasestorage.googleapis.com/v0/b/ashifportfolio-27f49.firebasestorage.app/o/projects%2Faf9057b2f5_mizhionline.png?alt=media&token=396226ff-6c5f-49f8-98fa-831eefe42543"
+      ],
+      "order": 3,
+      "heading": "MizhiOnline",
+      "link": null,
+      "description": "• Working on the development of a digital business platform.\n• Contributing to application development and business-focused digital solutions."
+    },
+    {
+      "id": "YNWNhFkKlmM63LbKkdvo",
+      "link": null,
+      "heading": "Kattar",
+      "description": "• Contributing to the development of a business-oriented software product.\n• Working on application architecture and implementation of software functionalities.",
+      "images": [
+        "https://firebasestorage.googleapis.com/v0/b/ashifportfolio-27f49.firebasestorage.app/o/projects%2F2b0b1a0e3f_kattar.png?alt=media&token=a2fb51a1-b2b9-472d-99df-354ff0e7e503"
+      ],
+      "order": 4
+    },
+    {
+      "id": "26kB706E2kOH3dY8uCj9",
+      "images": [
+        "https://firebasestorage.googleapis.com/v0/b/ashifportfolio-27f49.firebasestorage.app/o/projects%2Fd4305d7421_buddy_bag.png?alt=media&token=07b426e5-740c-407b-b782-748f55b160dc"
+      ],
+      "description": "• Developing a business management platform for service-based businesses, including AC servicing and maintenance providers.\n• Working on digital workflows for managing business operations and service-related activities.",
+      "order": 5,
+      "link": null,
+      "heading": "Buddy Bag"
+    },
+    {
+      "id": "4QUHmaAanueHHtIue3rA",
+      "heading": "VSTACK Business OS",
+      "link": null,
+      "order": 6,
+      "description": "• Developing an integrated business management system designed to manage business operations from a single platform.\n• Working on modules for enquiries, inventory, staff management, billing, payments, and business workflows.\n• Building scalable architecture with role-based access and centralized business management capabilities.",
+      "images": [
+        "https://firebasestorage.googleapis.com/v0/b/ashifportfolio-27f49.firebasestorage.app/o/projects%2F6fac3955df_vstack_business_os.png?alt=media&token=567b44cd-de34-4008-926e-ffbf32d5d46b"
       ]
     },
     {
+      "id": "zo0Yk1vhFb0TGFZjhpex",
+      "link": null,
+      "heading": "Licensing Software",
+      "images": [],
+      "description": "• Developed a software licensing and protection system for VSTACK IT SOLUTIONS to prevent unauthorized software usage.\n• Implemented secure license generation, activation workflows, and machine-specific verification mechanisms.\n• Currently used to protect and manage licensing for QuickRent and other business software solutions.",
+      "order": 7
+    },
+    {
+      "id": "qevc7J5x95s46lbUwztp",
+      "images": [],
+      "link": null,
+      "description": "• Developing an AI cognitive assistant architecture with contextual memory and intelligent interaction workflows.\n• Built a cross-platform AI ecosystem using Flutter for mobile, desktop, and interactive interfaces.\n• Developed local AI processing architecture using C#, Python, and SQLite to support offline intelligence and memory persistence.\n• Designed modular AI architecture for future integration with automation systems and humanoid robotics.\n• Presented the AI assistant concept during the AI Robotics Pitch-E-Thon conducted by CC Robotics, Kakkanad, and received certification in Humanoid Robotics.",
+      "heading": "Project Amy",
+      "order": 8
+    },
+    {
+      "id": "mzmxscLClam7c06e6Ndx",
+      "images": [],
+      "link": null,
+      "description": "• Developed a restaurant POS ecosystem including desktop billing software, worker mobile application, and QR-based web menu platform.\n• Implemented billing, stock management, table-wise order handling, and real-time order synchronization.\n• Built a worker application for live order taking with instant updates to the billing system.\n• Designed a QR-based digital menu system allowing customers to access live menus directly from restaurant tables.\n• Created admin features for menu management, restaurant table configuration, and operational tracking.\n• Developed the Flutter application ecosystem independently as the primary Flutter developer.",
+      "order": 9,
+      "heading": "QRBite POS Ecosystem"
+    },
+    {
       "id": "SKAaCpn01M49ECMVVc7W",
-      "description": "Built a complete service management platform for apartment cleaning and painting service businesses• Implemented customer booking management, worker assignments, service tracking, and admin operations• Designed workflows for monitoring job progress, staff activities, and operational management• Focused on scalable architecture and responsive cross-platform Flutter UI",
       "images": [
         "https://firebasestorage.googleapis.com/v0/b/ashifportfolio-27f49.firebasestorage.app/o/projects%2F1778285194849_1000364125.png?alt=media&token=7fa9e6cf-aa28-4eb8-8651-2dbf7b7abb42",
         "https://firebasestorage.googleapis.com/v0/b/ashifportfolio-27f49.firebasestorage.app/o/projects%2F1778285196793_1000364127.jpg?alt=media&token=ab1a7fb9-257c-49ac-9cef-11af3ccb1d34",
@@ -54,13 +129,13 @@
         "https://firebasestorage.googleapis.com/v0/b/ashifportfolio-27f49.firebasestorage.app/o/projects%2F1778285238236_1000271095.jpg?alt=media&token=cd6634c8-6a37-4b55-b7ae-924445c8e37a",
         "https://firebasestorage.googleapis.com/v0/b/ashifportfolio-27f49.firebasestorage.app/o/projects%2F1778285242395_1000271375.jpg?alt=media&token=662ad619-55d2-4b80-a62a-d27dfa3fc1cc"
       ],
+      "link": null,
       "heading": "Cleaning Service Management System",
-      "link": null
+      "description": "• Built a service management platform for apartment cleaning and painting service businesses.\n• Implemented customer booking management, worker assignments, service tracking, and admin operations.\n• Designed workflows for monitoring job progress, staff activities, and operational management.",
+      "order": 10
     },
     {
       "id": "bFN9XxgDEzqwr5ZZga2D",
-      "description": "• Developed a CRM and hospital management system for La Mente Hospital• Implemented patient record management, doctor scheduling, slot creation, and attendance tracking• Built staff management workflows including doctor assignment and employee monitoring• Designed responsive interfaces for administrative operations and patient handling",
-      "link": null,
       "images": [
         "https://firebasestorage.googleapis.com/v0/b/ashifportfolio-27f49.firebasestorage.app/o/projects%2F1778285355281_1000364079.jpg?alt=media&token=81f56e30-81a2-41d0-bff8-bd72a4640e7f",
         "https://firebasestorage.googleapis.com/v0/b/ashifportfolio-27f49.firebasestorage.app/o/projects%2F1778285356763_1000364076.jpg?alt=media&token=cd052d16-2e17-463c-a7b2-98f9bfd5da51",
@@ -77,55 +152,94 @@
         "https://firebasestorage.googleapis.com/v0/b/ashifportfolio-27f49.firebasestorage.app/o/projects%2F1778285378039_1000364180.png?alt=media&token=6ecf0493-a027-46cc-8ba5-616ee14173de",
         "https://firebasestorage.googleapis.com/v0/b/ashifportfolio-27f49.firebasestorage.app/o/projects%2F1778285379574_1000364171.png?alt=media&token=e0d4dbac-36c9-4eb7-9345-85e6877f931b"
       ],
-      "heading": "La Mente Hospital CRM "
+      "description": "• Developed a CRM and hospital management system for La Mente Hospital.\n• Implemented patient record management, doctor scheduling, slot creation, and attendance tracking.\n• Built staff management workflows including doctor assignment and employee monitoring.\n• Designed responsive interfaces for administrative operations and patient handling.",
+      "order": 11,
+      "link": null,
+      "heading": "La Mente Hospital CRM"
     },
     {
       "id": "eWmCnfvVAa21DFiSsceE",
-      "images": [],
-      "link": null,
+      "order": 12,
       "heading": "ECORecoverer",
-      "description": "• Built a Python-based Android file recovery tool for restoring permanently deleted files• Designed specialized recovery workflows after researching Samsung S23 deleted media recovery• Implemented low-level file scanning and recovery mechanisms for deleted data extraction"
-    },
-    {
-      "id": "mzmxscLClam7c06e6Ndx",
-      "description": "• Developed a complete restaurant POS and billing ecosystem including desktop software, worker mobile application,and QR-based web menu platform• Implemented billing, stock management, table-wise order handling, and real-time order synchronization• Built a worker application for live order taking with instant updates to the billing system• Designed a QR-based digital menu system allowing customers to access live menus directly from restaurant tables• Created admin features for menu management, restaurant table configuration, and operational tracking• Developed the entire Flutter application ecosystem independently as the sole Flutter developer",
-      "heading": "QRBite POS Ecosystem",
       "link": null,
+      "description": "• Built a Python-based Android file recovery tool for restoring deleted files.\n• Researched file recovery mechanisms and implemented file scanning workflows.",
       "images": []
-    },
-    {
-      "id": "qevc7J5x95s46lbUwztp",
-      "link": null,
-      "images": [],
-      "heading": "Project Amy",
-      "description": "it's a AI Cognitive Assistant Core | \ni used Flutter, C#, SQLite, Python, AI Systems• Developing Project Amy, an advanced AI cognitive assistant system designed as the core intelligence architecturefor future humanoid robotics platforms• Built a cross-platform AI ecosystem using Flutter for mobile, desktop, and interactive interfaces• Implemented adaptive memory and self-learning interaction workflows, enabling Amy to improve responses andbehavior through continuous user interactions• Developed local AI processing architecture using C#, Python, and SQLite to support offline intelligence, memorypersistence, and faster real-time decision making• Designed intelligent conversation systems, contextual response handling, and modular AI brain architecture forfuture scalability• Project Amy later evolved into the foundational brain-core concept presented during the AI RoboticsPitch-E-Thon conducted by CC Robotics, Kakkanad• Received certification in Humanoid Robotics for participating in the robotics innovation event and presentingthe AI assistant concept• Focused on building a scalable future-ready assistant capable of integration with humanoid robotics, automationsystems, and smart environments"
-    },
-    {
-      "id": "zo0Yk1vhFb0TGFZjhpex",
-      "description": "• Developed a software licensing and protection system for VSTACK IT SOLUTIONS to prevent unauthorizedsoftware usage and piracy• Implemented secure license generation and activation workflows for commercial software products• Integrated machine-specific verification mechanisms to ensure licensed software can only be accessed by authorizedusers• Currently used to protect and manage licensing for QuickRentApp and other business software solutions• Focused on software security, license validation, and controlled commercial distribution",
-      "link": null,
-      "images": [],
-      "heading": "LicencingSoftware"
     }
   ],
   "skills": [
     {
-      "id": "OqIp51qidu5M05UTBaGm",
-      "name": "firebase",
-      "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ashifportfolio-27f49.firebasestorage.app/o/skills%2F1778284965409_1000374669.png?alt=media&token=9750a712-fa9e-46db-94fc-adeaf1ba864c"
-    },
-    {
       "id": "of52EqwPenWhs3poc7YT",
       "imageUrl": "https://docs.flutter.dev/assets/images/flutter-logo-sharing.png",
+      "order": 1,
       "name": "Flutter"
+    },
+    {
+      "id": "L7j7OcX7Exj7A7BvE89D",
+      "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ashifportfolio-27f49.firebasestorage.app/o/skills%2F9bf404ae23_dart.png?alt=media&token=51a612a2-3ae5-4027-9147-73d55932a004",
+      "name": "Dart",
+      "order": 2
+    },
+    {
+      "id": "OqIp51qidu5M05UTBaGm",
+      "order": 3,
+      "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ashifportfolio-27f49.firebasestorage.app/o/skills%2F1778284965409_1000374669.png?alt=media&token=9750a712-fa9e-46db-94fc-adeaf1ba864c",
+      "name": "Firebase"
+    },
+    {
+      "id": "WhvZmDvFUTixQ6otCP6Q",
+      "order": 4,
+      "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ashifportfolio-27f49.firebasestorage.app/o/skills%2F204b800262_python.png?alt=media&token=5b9e92f0-4a77-4e54-b0d2-f495617ce716",
+      "name": "Python"
+    },
+    {
+      "id": "8dicR5dMEXD3ni9I5hRl",
+      "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ashifportfolio-27f49.firebasestorage.app/o/skills%2F2893d37949_csharp.png?alt=media&token=ab85e144-dc7d-4f5a-8808-aadbd9d6e0dc",
+      "name": "C#",
+      "order": 5
+    },
+    {
+      "id": "RzvnHem2a0ex0BQruoVx",
+      "name": ".NET",
+      "order": 6,
+      "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ashifportfolio-27f49.firebasestorage.app/o/skills%2F9b65982acf_dotnet.png?alt=media&token=519eee69-f9e4-49ad-9853-472115ab074c"
+    },
+    {
+      "id": "MD9GgTuLKIgI9EV7FfPy",
+      "name": "SQLite",
+      "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ashifportfolio-27f49.firebasestorage.app/o/skills%2F666aab43e5_sqlite.png?alt=media&token=cbfa6a69-afa9-480b-b5b8-4f505b297af5",
+      "order": 7
+    },
+    {
+      "id": "sQI6qtuDmcRRIiChuQhq",
+      "order": 8,
+      "name": "SQL Server",
+      "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ashifportfolio-27f49.firebasestorage.app/o/skills%2F353c95c4a9_sql_server.png?alt=media&token=260d4c7e-b8be-4e2b-aaef-f884f0854aa3"
+    },
+    {
+      "id": "9cdvH4P9DZWp0Ubyz32k",
+      "order": 9,
+      "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ashifportfolio-27f49.firebasestorage.app/o/skills%2F21a85d7c1a_git.png?alt=media&token=15b2fe2f-b966-41b6-943a-5719388998d4",
+      "name": "Git"
+    },
+    {
+      "id": "nGVrXSsbGCU1zbIu6Dnh",
+      "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ashifportfolio-27f49.firebasestorage.app/o/skills%2F377e9ee4ae_github.png?alt=media&token=7fefdb9e-97eb-4916-941e-06ca1a559bbf",
+      "order": 10,
+      "name": "GitHub"
+    },
+    {
+      "id": "lQRcSAQrEVMcfQPwV1Oo",
+      "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ashifportfolio-27f49.firebasestorage.app/o/skills%2Fbb4b0c1dc7_rest_api.png?alt=media&token=01b7663e-1c2c-40eb-96fc-3a62766b3377",
+      "order": 11,
+      "name": "REST APIs"
     }
   ],
   "social_links": [
     {
       "id": "6YsahsTLo23vX4wOilPN",
-      "linkUrl": "github.com/ashiftk423",
       "logoUrl": "https://firebasestorage.googleapis.com/v0/b/ashifportfolio-27f49.firebasestorage.app/o/socials%2F1778329290813_git%20logo.jpg?alt=media&token=6eb7fb5c-abd5-423d-a03a-e41789a6ea6f",
-      "username": "ashiftk423"
+      "username": "ashiftk423",
+      "linkUrl": "github.com/ashiftk423"
     },
     {
       "id": "EULBNpBfPRyJsbKHvcpY",
@@ -136,65 +250,121 @@
     {
       "id": "amQBVEwzTqRPAcvlspyT",
       "linkUrl": "https://www.instagram.com/ashif_.tk?igsh=ZnRjb2xzYzE5dHk4",
-      "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png",
-      "username": "ashif_.tk"
+      "username": "ashif_.tk",
+      "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png"
     }
   ],
   "certificates": [
     {
       "id": "LlSwPbV4nsjhcbLEcBqE",
-      "date": "2025",
-      "link": "",
       "issuer": "EQ SOFT",
       "title": "FULLSTACK DEVELOPMENT",
-      "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ashifportfolio-27f49.firebasestorage.app/o/certificates%2F1779504023352_certificateEQSOFT.jpg?alt=media&token=8b6aa752-990d-4add-9724-3e421e6fa32e"
+      "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ashifportfolio-27f49.firebasestorage.app/o/certificates%2F1779504023352_certificateEQSOFT.jpg?alt=media&token=8b6aa752-990d-4add-9724-3e421e6fa32e",
+      "date": "2025",
+      "link": ""
     },
     {
       "id": "ltqC2Boe6KrjS3vfDhv4",
+      "link": "",
       "date": "2022",
       "issuer": "CIA COCHI",
-      "link": "",
-      "title": "SAP",
-      "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ashifportfolio-27f49.firebasestorage.app/o/certificates%2F1779504199352_certificateSAP.jpg?alt=media&token=5bac8174-f3c2-451e-9b21-6716eb31c4c7"
+      "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ashifportfolio-27f49.firebasestorage.app/o/certificates%2F1779504199352_certificateSAP.jpg?alt=media&token=5bac8174-f3c2-451e-9b21-6716eb31c4c7",
+      "title": "SAP"
     },
     {
       "id": "nI85fWSkFQIyUBNFpajs",
-      "link": "",
       "date": "2024",
       "title": "FLUTTER DEVELOPMENT",
+      "link": "",
       "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ashifportfolio-27f49.firebasestorage.app/o/certificates%2F1779504095334_Flutter%20certificate%20.jpg?alt=media&token=4a6cb9ba-f6dc-4ab6-afb4-ee1e7182d8d0",
       "issuer": "AVODHA"
     },
     {
       "id": "teStYSEvnIz0HqAFxziZ",
-      "title": "PROJECT AMY",
-      "link": "",
       "date": "2026",
+      "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ashifportfolio-27f49.firebasestorage.app/o/certificates%2F1779503239034_1000381489.jpg?alt=media&token=d8e68e32-ee98-4311-a0d3-d90201efc3f9",
+      "link": "",
       "issuer": "CC ROBOTICS",
-      "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ashifportfolio-27f49.firebasestorage.app/o/certificates%2F1779503239034_1000381489.jpg?alt=media&token=d8e68e32-ee98-4311-a0d3-d90201efc3f9"
+      "title": "PROJECT AMY"
     }
   ],
   "experience": [
     {
       "id": "Eh5NSNidUjZqyBeRCy8i",
       "role": "Head of Development Department",
-      "duration": "2026-Present",
-      "description": "",
-      "company": "VSTACK IT SOLUTIONS"
+      "description": "• Leading the planning, architecture, and development of cross-platform business software and digital solutions.\n• Overseeing Flutter application development across mobile, desktop, and web platforms.\n• Managing development workflows and technical implementation for multiple in-house products and client projects.\n• Contributing to product strategy, technical architecture, business automation, and scalable software solutions.\n• Coordinating the development of business management systems, billing applications, rental software, and service management platforms.",
+      "company": "VSTACK IT SOLUTIONS",
+      "order": 1,
+      "duration": "Jan 2026 – Present"
     },
     {
       "id": "MAV8TNwL6JUgJr5CAHbo",
-      "description": "",
-      "role": "FLUTTER DEVELOPER",
-      "duration": "2025-2025",
-      "company": "MEFUX TECHNOLOGY'S "
+      "duration": "Oct 2025 – Sep 2026",
+      "order": 2,
+      "company": "Mefux Technologies",
+      "role": "Flutter Developer",
+      "description": "• Worked as the primary Flutter developer, independently developing and maintaining cross-platform software solutions using Flutter and Firebase.\n• Designed and developed production-level mobile, desktop, and web applications with real-time synchronization and scalable architecture.\n• Built business management systems including POS, CRM, booking management, and workforce tracking platforms.\n• Worked on Cleaning App, La Mente CRM, and QRBite POS ecosystem."
+    },
+    {
+      "id": "JWbT4QHuI4FZ3ywd5X49",
+      "duration": "Aug 2025 – Sep 2025",
+      "role": "Flutter Developer Intern",
+      "description": "• Worked on Celevery, an online cake marketplace platform developed using Flutter.\n• Contributed to customer-facing UI development, responsive layouts, and marketplace functionalities.\n• Collaborated on improving user experience and real-time interactions within the application.",
+      "company": "BigBurry Hypersystems LLP",
+      "order": 3
     },
     {
       "id": "rbh6ndbugbkq4Mo9b72i",
-      "role": "FULLSTACK INTERNSHIP",
-      "description": "",
-      "duration": "2024-2024",
-      "company": "EQ SOFT "
+      "order": 4,
+      "duration": "2025 – 2025",
+      "description": "• Trained in front-end and back-end development concepts and workflows.\n• Worked with databases, deployment concepts, and web application architectures.\n• Improved understanding of full-stack software development practices.",
+      "company": "EQSOFT Business Solutions",
+      "role": "Full-Stack Development Trainee"
+    },
+    {
+      "id": "i2yDViIY4ziwtVgNblwl",
+      "order": 5,
+      "description": "• Acted as the liaison between clients and technical teams to resolve support issues efficiently.\n• Analyzed customer feedback and improved service workflows using CRM tools.\n• Collaborated with teams to improve onboarding and issue tracking processes.",
+      "role": "Customer Service Analyst",
+      "company": "EQSOFT Business Solutions",
+      "duration": "2025 – 2025"
+    },
+    {
+      "id": "cf9JHdLijW0j9qIpjHLQ",
+      "company": "AVODHA Edutech",
+      "duration": "2024 – 2024",
+      "role": "Flutter Developer Intern",
+      "order": 6,
+      "description": "• Developed multiple Flutter UI screens and reusable components for mobile applications.\n• Worked on responsive layouts, state management, and UI/UX improvements.\n• Collaborated with developers to build scalable and maintainable Flutter interfaces."
+    }
+  ],
+  "education": [
+    {
+      "id": "NXZaVuGCcaeBwsxB0Hpg",
+      "detail": "6 Months",
+      "duration": "2024",
+      "order": 1,
+      "institution": "AVODHA Edutech",
+      "degree": "Diploma in Flutter Development",
+      "location": "Kochi, Kerala"
+    },
+    {
+      "id": "ZUSlEUpm4z8kJ5vZjIIZ",
+      "degree": "Bachelor of Arts in Sociology",
+      "order": 2,
+      "duration": "2020 – 2023",
+      "institution": "Sree Vivekananda Padana Kendram, Calicut University",
+      "location": "Malappuram, Kerala",
+      "detail": ""
+    },
+    {
+      "id": "6buDGlFJMKzsAFVViokT",
+      "location": "Malappuram, Kerala",
+      "duration": "2018 – 2020",
+      "detail": "",
+      "order": 3,
+      "degree": "Higher Secondary Education",
+      "institution": "Sree Vivekananda Higher Secondary School, Palemad"
     }
   ]
 }

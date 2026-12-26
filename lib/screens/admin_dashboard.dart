@@ -20,7 +20,7 @@ class AdminDashboard extends StatefulWidget {
 class _AdminDashboardState extends State<AdminDashboard> {
   int _selectedTab = 0;
   final _service = FirebaseService();
-  final List<String> _tabs = ['Info', 'Projects', 'Skills', 'Socials', 'Certificates', 'Experience'];
+  final List<String> _tabs = ['Info', 'Projects', 'Skills', 'Socials', 'Certificates', 'Experience', 'Education'];
   bool _exportingSnapshot = false;
 
   Future<void> _exportSiteSnapshot() async {
@@ -129,6 +129,7 @@ class _AdminDashboardState extends State<AdminDashboard> {
           _SocialsEditor(service: _service),
           _CertificatesEditor(service: _service),
           _ExperienceEditor(service: _service),
+          _EducationEditor(service: _service),
         ],
       ),
     );
@@ -760,6 +761,7 @@ class _ProjectFormDialogState extends State<_ProjectFormDialog> {
         description: _desc.text,
         images: _images,
         link: _link.text.isNotEmpty ? _link.text : null,
+        order: widget.project?.order ?? 999,
       );
       await widget.service.saveProject(project);
       setState(() => _saving = false);
@@ -922,7 +924,7 @@ class _SkillsEditorState extends State<_SkillsEditor> {
                 onPressed: saving ? null : () async {
                   try {
                     setDialogState(() => saving = true);
-                    await widget.service.saveSkill(Skill(id: skill?.id ?? '', name: nameCtrl.text, imageUrl: urlCtrl.text));
+                    await widget.service.saveSkill(Skill(id: skill?.id ?? '', name: nameCtrl.text, imageUrl: urlCtrl.text, order: skill?.order ?? 999));
                     setDialogState(() => saving = false);
                     if (mounted) Navigator.pop(context);
                     if (mounted) ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Skill saved!'), backgroundColor: Color(0xFF38BDF8)));
@@ -1458,7 +1460,7 @@ class _ExperienceEditorState extends State<_ExperienceEditor> {
                 onPressed: saving ? null : () async {
                   try {
                     setDialogState(() => saving = true);
-                    await widget.service.saveExperience(Experience(id: exp?.id ?? '', role: roleCtrl.text, company: companyCtrl.text, duration: durationCtrl.text, description: descCtrl.text));
+                    await widget.service.saveExperience(Experience(id: exp?.id ?? '', role: roleCtrl.text, company: companyCtrl.text, duration: durationCtrl.text, description: descCtrl.text, order: exp?.order ?? 999));
                     setDialogState(() => saving = false);
                     if (mounted) Navigator.pop(context);
                     if (mounted) ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Experience saved!'), backgroundColor: Color(0xFF38BDF8)));
@@ -1545,6 +1547,165 @@ class _ExperienceEditorState extends State<_ExperienceEditor> {
                     ),
                   ).animate().fadeIn().slideX(begin: 0.1);
                 },
+                ),
+              ),
+            ),
+          ],
+        );
+      },
+    );
+  }
+}
+
+// ─────────────────────────── EDUCATION EDITOR ────────────────────────────────
+class _EducationEditor extends StatefulWidget {
+  final FirebaseService service;
+  const _EducationEditor({required this.service});
+  @override
+  State<_EducationEditor> createState() => _EducationEditorState();
+}
+
+class _EducationEditorState extends State<_EducationEditor> {
+  final _scrollController = ScrollController();
+
+  @override
+  void dispose() {
+    _scrollController.dispose();
+    super.dispose();
+  }
+
+  void _showForm({Education? item}) {
+    final degreeCtrl = TextEditingController(text: item?.degree ?? '');
+    final institutionCtrl = TextEditingController(text: item?.institution ?? '');
+    final durationCtrl = TextEditingController(text: item?.duration ?? '');
+    final locationCtrl = TextEditingController(text: item?.location ?? '');
+    final detailCtrl = TextEditingController(text: item?.detail ?? '');
+    bool saving = false;
+
+    showDialog(
+      context: context,
+      builder: (context) => StatefulBuilder(
+        builder: (context, setDialogState) {
+          return AlertDialog(
+            backgroundColor: const Color(0xFF1E293B),
+            title: Text(item == null ? 'Add Education' : 'Edit Education', style: GoogleFonts.poppins(color: Colors.white)),
+            content: KeyboardSingleChildScrollView(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  _field(degreeCtrl, 'Degree / Course', Icons.school),
+                  _field(institutionCtrl, 'Institution', Icons.account_balance),
+                  _field(durationCtrl, 'Duration', Icons.calendar_today),
+                  _field(locationCtrl, 'Location', Icons.place),
+                  _field(detailCtrl, 'Detail', Icons.info_outline),
+                ],
+              ),
+            ),
+            actions: [
+              TextButton(onPressed: () => Navigator.pop(context), child: Text('Cancel', style: GoogleFonts.poppins(color: Colors.white54))),
+              ElevatedButton(
+                style: ElevatedButton.styleFrom(backgroundColor: const Color(0xFF38BDF8), foregroundColor: Colors.black87),
+                onPressed: saving ? null : () async {
+                  try {
+                    setDialogState(() => saving = true);
+                    await widget.service.saveEducation(Education(
+                      id: item?.id ?? '',
+                      degree: degreeCtrl.text,
+                      institution: institutionCtrl.text,
+                      duration: durationCtrl.text,
+                      location: locationCtrl.text,
+                      detail: detailCtrl.text,
+                      order: item?.order ?? 999,
+                    ));
+                    setDialogState(() => saving = false);
+                    if (mounted) Navigator.pop(context);
+                    if (mounted) ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Education saved!'), backgroundColor: Color(0xFF38BDF8)));
+                  } catch (e) {
+                    setDialogState(() => saving = false);
+                    if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Failed: $e'), backgroundColor: Colors.redAccent));
+                  }
+                },
+                child: saving ? const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.black87)) : Text('Save', style: GoogleFonts.poppins()),
+              ),
+            ],
+          );
+        },
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return StreamBuilder<List<Education>>(
+      stream: widget.service.getEducation(),
+      builder: (context, snap) {
+        if (snap.hasError) {
+          return Center(child: Text('Could not load education.', style: GoogleFonts.poppins(color: Colors.white70)));
+        }
+        if (!snap.hasData) return const Center(child: CircularProgressIndicator(color: Color(0xFF38BDF8)));
+        final items = snap.data!;
+        return Column(
+          children: [
+            Padding(
+              padding: const EdgeInsets.all(20),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  _sectionTitle('Education'),
+                  ElevatedButton.icon(
+                    onPressed: () => _showForm(),
+                    icon: const Icon(Icons.add),
+                    label: Text('Add Education', style: GoogleFonts.poppins()),
+                    style: ElevatedButton.styleFrom(backgroundColor: const Color(0xFF38BDF8), foregroundColor: Colors.black87),
+                  ),
+                ],
+              ),
+            ),
+            Expanded(
+              child: KeyboardScrollShortcuts(
+                controller: _scrollController,
+                child: ListView.builder(
+                  controller: _scrollController,
+                  padding: const EdgeInsets.symmetric(horizontal: 20),
+                  itemCount: items.length,
+                  itemBuilder: (context, i) {
+                    final item = items[i];
+                    return Container(
+                      margin: const EdgeInsets.only(bottom: 12),
+                      padding: const EdgeInsets.all(16),
+                      decoration: BoxDecoration(
+                        color: const Color(0xFF1E293B),
+                        borderRadius: BorderRadius.circular(14),
+                        border: Border.all(color: Colors.white10),
+                      ),
+                      child: Row(
+                        children: [
+                          const Icon(Icons.school_outlined, color: Color(0xFF38BDF8), size: 30),
+                          const SizedBox(width: 16),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(item.degree, style: GoogleFonts.poppins(color: Colors.white, fontWeight: FontWeight.bold)),
+                                Text('${item.institution} • ${item.duration}', style: GoogleFonts.poppins(color: Colors.white54, fontSize: 12)),
+                              ],
+                            ),
+                          ),
+                          IconButton(icon: const Icon(Icons.edit, color: Color(0xFF38BDF8)), onPressed: () => _showForm(item: item)),
+                          IconButton(
+                            icon: const Icon(Icons.delete_rounded, color: Colors.redAccent),
+                            onPressed: () async {
+                              try {
+                                await widget.service.deleteEducation(item.id);
+                              } catch (error) {
+                                if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Failed to delete: $error'), backgroundColor: Colors.redAccent));
+                              }
+                            },
+                          ),
+                        ],
+                      ),
+                    );
+                  },
                 ),
               ),
             ),

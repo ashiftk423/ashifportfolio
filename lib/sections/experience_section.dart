@@ -97,8 +97,9 @@ class ExperienceSection extends StatelessWidget {
   Widget _buildExperienceCard(Experience exp, bool isDesktop, int index) {
     return Container(
       margin: EdgeInsets.only(bottom: 24, left: isDesktop ? 40 : 0, right: isDesktop ? 40 : 0),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
+      child: IntrinsicHeight(
+        child: Row(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           // Timeline dot and line
           Column(
@@ -115,8 +116,9 @@ class ExperienceSection extends StatelessWidget {
                   ],
                 ),
               ),
-              if (index >= 0) // Just to draw line down
-                 Container(width: 2, height: 100, color: const Color(0xFF38BDF8).withValues(alpha: 0.2)),
+              Expanded(
+                child: Container(width: 2, color: const Color(0xFF38BDF8).withValues(alpha: 0.2)),
+              ),
             ],
           ),
           const SizedBox(width: 20),
@@ -178,6 +180,7 @@ class ExperienceSection extends StatelessWidget {
             ),
           ),
         ],
+        ),
       ),
     );
   }

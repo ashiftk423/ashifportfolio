@@ -9,6 +9,7 @@ import 'sections/works_section.dart';
 import 'sections/contact_section.dart';
 import 'sections/social_section.dart';
 import 'sections/experience_section.dart';
+import 'sections/education_section.dart';
 import 'sections/certificates_section.dart';
 import 'services/portfolio_data_service.dart';
 import 'widgets/maintenance_public_layer.dart';
@@ -135,6 +136,8 @@ class _PortfolioScreenState extends State<PortfolioScreen> {
                   const SliverToBoxAdapter(child: SkillsSection()),
                   SliverToBoxAdapter(child: _SectionDivider(maintenance: maintenance)),
                   const SliverToBoxAdapter(child: ExperienceSection()),
+                  SliverToBoxAdapter(child: _SectionDivider(maintenance: maintenance)),
+                  const SliverToBoxAdapter(child: EducationSection()),
                   SliverToBoxAdapter(child: _SectionDivider(maintenance: maintenance)),
                   const SliverToBoxAdapter(child: WorksSection()),
                   SliverToBoxAdapter(child: _SectionDivider(maintenance: maintenance)),

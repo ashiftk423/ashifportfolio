@@ -69,7 +69,9 @@ class FirebaseService {
     _log('Starting stream for Projects...');
     return _firestore.collection('projects').snapshots().map((snapshot) {
       _log('Fetched \${snapshot.docs.length} Projects.');
-      return snapshot.docs.map((doc) => Project.fromMap(doc.id, doc.data())).toList();
+      final projects = snapshot.docs.map((doc) => Project.fromMap(doc.id, doc.data())).toList();
+      projects.sort((a, b) => a.order.compareTo(b.order));
+      return projects;
     }).handleError((error, stackTrace) {
       _log('Error streaming Projects', error: error, stackTrace: stackTrace);
       throw error;
@@ -107,7 +109,9 @@ class FirebaseService {
     _log('Starting stream for Skills...');
     return _firestore.collection('skills').snapshots().map((snapshot) {
       _log('Fetched \${snapshot.docs.length} Skills.');
-      return snapshot.docs.map((doc) => Skill.fromMap(doc.id, doc.data())).toList();
+      final skills = snapshot.docs.map((doc) => Skill.fromMap(doc.id, doc.data())).toList();
+      skills.sort((a, b) => a.order.compareTo(b.order));
+      return skills;
     }).handleError((error, stackTrace) {
       _log('Error streaming Skills', error: error, stackTrace: stackTrace);
       throw error;
@@ -222,7 +226,9 @@ class FirebaseService {
     // We can order by a specific field if we added one, but for now we'll just pull them
     return _firestore.collection('experience').snapshots().map((snapshot) {
       _log('Fetched ${snapshot.docs.length} Experiences.');
-      return snapshot.docs.map((doc) => Experience.fromMap(doc.id, doc.data())).toList();
+      final experiences = snapshot.docs.map((doc) => Experience.fromMap(doc.id, doc.data())).toList();
+      experiences.sort((a, b) => a.order.compareTo(b.order));
+      return experiences;
     }).handleError((error, stackTrace) {
       _log('Error streaming Experiences', error: error, stackTrace: stackTrace);
       throw error;
@@ -240,6 +246,46 @@ class FirebaseService {
       _log('Experience saved successfully.');
     } catch (e, stack) {
       _log('Failed to save Experience', error: e, stackTrace: stack);
+      rethrow;
+    }
+  }
+
+  // EDUCATION
+  Stream<List<Education>> getEducation() {
+    _log('Starting stream for Education...');
+    return _firestore.collection('education').snapshots().map((snapshot) {
+      _log('Fetched ${snapshot.docs.length} Education items.');
+      final items = snapshot.docs.map((doc) => Education.fromMap(doc.id, doc.data())).toList();
+      items.sort((a, b) => a.order.compareTo(b.order));
+      return items;
+    }).handleError((error, stackTrace) {
+      _log('Error streaming Education', error: error, stackTrace: stackTrace);
+      throw error;
+    });
+  }
+
+  Future<void> saveEducation(Education item) async {
+    try {
+      _log('Saving Education: ${item.degree}...');
+      if (item.id.isEmpty) {
+        await _firestore.collection('education').add(item.toMap());
+      } else {
+        await _firestore.collection('education').doc(item.id).set(item.toMap(), SetOptions(merge: true));
+      }
+      _log('Education saved successfully.');
+    } catch (e, stack) {
+      _log('Failed to save Education', error: e, stackTrace: stack);
+      rethrow;
+    }
+  }
+
+  Future<void> deleteEducation(String id) async {
+    try {
+      _log('Deleting Education ID: $id...');
+      await _firestore.collection('education').doc(id).delete();
+      _log('Education deleted successfully.');
+    } catch (e, stack) {
+      _log('Failed to delete Education', error: e, stackTrace: stack);
       rethrow;
     }
   }

@@ -29,6 +29,11 @@ class PortfolioSnapshotExporter {
     final socialLinks = await loadCollection('social_links', SocialLink.fromMap);
     final certificates = await loadCollection('certificates', Certificate.fromMap);
     final experiences = await loadCollection('experience', Experience.fromMap);
+    final education = await loadCollection('education', Education.fromMap);
+    projects.sort((a, b) => a.order.compareTo(b.order));
+    skills.sort((a, b) => a.order.compareTo(b.order));
+    experiences.sort((a, b) => a.order.compareTo(b.order));
+    education.sort((a, b) => a.order.compareTo(b.order));
 
     return PortfolioSnapshot(
       exportedAt: DateTime.now().toUtc(),
@@ -38,6 +43,7 @@ class PortfolioSnapshotExporter {
       socialLinks: socialLinks,
       certificates: certificates,
       experiences: experiences,
+      education: education,
     );
   }
 }

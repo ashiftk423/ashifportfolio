@@ -13,6 +13,7 @@ class PortfolioSnapshot {
   final List<SocialLink> socialLinks;
   final List<Certificate> certificates;
   final List<Experience> experiences;
+  final List<Education> education;
 
   const PortfolioSnapshot({
     this.exportedAt,
@@ -22,6 +23,7 @@ class PortfolioSnapshot {
     required this.socialLinks,
     required this.certificates,
     required this.experiences,
+    this.education = const [],
   });
 
   factory PortfolioSnapshot.empty() => PortfolioSnapshot(
@@ -31,6 +33,7 @@ class PortfolioSnapshot {
         socialLinks: const [],
         certificates: const [],
         experiences: const [],
+        education: const [],
       );
 
   factory PortfolioSnapshot.fromJson(Map<String, dynamic> json) {
@@ -53,6 +56,7 @@ class PortfolioSnapshot {
       socialLinks: _listFromJson(json['social_links'], SocialLink.fromMap),
       certificates: _listFromJson(json['certificates'], Certificate.fromMap),
       experiences: _listFromJson(json['experience'], Experience.fromMap),
+      education: _listFromJson(json['education'], Education.fromMap),
     );
   }
 
@@ -89,6 +93,9 @@ class PortfolioSnapshot {
         ],
         'experience': [
           for (final e in experiences) {'id': e.id, ...e.toMap()},
+        ],
+        'education': [
+          for (final e in education) {'id': e.id, ...e.toMap()},
         ],
       };
 
