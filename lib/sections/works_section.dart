@@ -11,6 +11,7 @@ import '../widgets/maintenance_public_layer.dart';
 import '../widgets/portfolio_detail_dialog.dart';
 import '../widgets/infinite_wheel_carousel.dart';
 import '../widgets/portfolio_network_image.dart';
+import '../widgets/project_cover_fallback.dart';
 import '../models/portfolio_display_mode.dart';
 
 class WorksSection extends StatefulWidget {
@@ -338,6 +339,14 @@ class _WorkCardState extends State<WorkCard> {
                     ],
                   ),
                 ),
+                )
+              else if (projectCoverAssetFor(widget.project.heading) != null)
+                GestureDetector(
+                  onTap: _openDetailsPopup,
+                  child: ProjectCoverFallback(
+                    heading: widget.project.heading,
+                    height: isMobile ? 180 : 220,
+                  ),
                 )
               else
                 MenAtWorkCardPlaceholder(height: isMobile ? 180 : 220),

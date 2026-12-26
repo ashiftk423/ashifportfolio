@@ -6,6 +6,7 @@ import '../models/portfolio_models.dart';
 import 'keyboard_scroll_shortcuts.dart';
 import 'maintenance_public_layer.dart';
 import 'portfolio_network_image.dart';
+import 'project_cover_fallback.dart';
 import 'project_screenshot_presenter.dart';
 
 enum PortfolioDetailImageMode {
@@ -260,6 +261,9 @@ class _DetailMediaPanel extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (spec.imageUrls.isEmpty) {
+      if (projectCoverAssetFor(spec.title) != null) {
+        return ProjectCoverFallback(heading: spec.title);
+      }
       return const MenAtWorkCardPlaceholder();
     }
 
